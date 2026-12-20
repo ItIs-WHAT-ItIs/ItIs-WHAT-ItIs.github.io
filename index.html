@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7f8" />
+  <meta name="description" content="Prakadeeshwaran A. — Simulation & Validation Engineer specializing in Static Structural FEA, ANSYS Mechanical, electric motor validation (UGV, UAV, USV), and automotive CAE." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Prakadeeshwaran A. | Simulation & Validation Engineer" />
+  <meta property="og:description" content="Static Structural FEA of electric motor components, ANSYS Mechanical workflows, CFD studies, and published piezoelectric research." />
+  <title>Prakadeeshwaran A. | Simulation &amp; Validation Engineer</title>
+  <link rel="icon" href="brandmark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================================
+   Prakadeeshwaran A. — Simulation & Validation Engineering Portfolio
+   Clean single-source-of-truth design system (Light Drafting & Dark CAD)
+   ============================================================================ */
+
+:root {
+  --bg: #f5f7f8;
+  --bg-band: #ebf0f3;
+  --surface: #ffffff;
+  --surface-subtle: #f0f4f6;
+  --ink: #132026;
+  --ink-secondary: #43555e;
+  --ink-muted: #647680;
+  --border: #d2dce2;
+  --border-strong: #b4c3cc;
+  --accent: #0f6b7a;
+  --accent-hover: #0a535f;
+  --accent-soft: #e2f1f3;
+  --accent-ink: #ffffff;
+  --signal: #b85e16;
+  --signal-soft: #faefe6;
+  --studio-bg: #152229;
+  --studio-ink: #eef3f5;
+  --studio-muted: #9eb1ba;
+  --studio-border: #283c46;
+  --shadow-sm: 0 1px 2px rgba(19, 32, 38, 0.05);
+  --shadow-md: 0 10px 28px rgba(19, 32, 38, 0.08);
+  --shadow-lg: 0 24px 60px rgba(10, 19, 24, 0.22);
+  --header-bg: rgba(245, 247, 248, 0.88);
+  --radius: 2px;
+  --font-display: "Space Grotesk", "DM Sans", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --container: 1220px;
+  --pad-x: clamp(20px, 5vw, 56px);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e171c;
+  --bg-band: #121e24;
+  --surface: #152229;
+  --surface-subtle: #1a2a33;
+  --ink: #ecf1f3;
+  --ink-secondary: #aec0c8;
+  --ink-muted: #7f96a1;
+  --border: #243740;
+  --border-strong: #344d59;
+  --accent: #4ec0cc;
+  --accent-hover: #74d3dd;
+  --accent-soft: #17333a;
+  --accent-ink: #0a171c;
+  --signal: #e3944c;
+  --signal-soft: #2e2015;
+  --studio-bg: #0b1216;
+  --studio-ink: #eef3f5;
+  --studio-muted: #9eb1ba;
+  --studio-border: #22333c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+  --header-bg: rgba(14, 23, 28, 0.88);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 16px; top: -64px; z-index: 200;
+  padding: 10px 16px; background: var(--accent); color: var(--accent-ink);
+  font: 600 13px/1 var(--font-mono); border-radius: var(--radius);
+}
+.skip-link:focus { top: 12px; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--pad-x) * 2);
+  margin: 0 auto;
+  padding-inline: var(--pad-x);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0;
+}
+.brand img { border-radius: 2px; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; }
+.brand-text strong {
+  font: 700 16px/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink);
+}
+.brand-text strong span { color: var(--accent); }
+.brand-text small {
+  font: 500 10px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--ink-muted);
+}
+
+.desktop-nav {
+  display: flex; align-items: center; gap: clamp(14px, 2vw, 28px);
+}
+.desktop-nav a {
+  font-size: 13.5px; font-weight: 500; color: var(--ink-secondary);
+  transition: color 0.16s ease; white-space: nowrap;
+}
+.desktop-nav a:hover { color: var(--accent); }
+
+.header-actions {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-secondary);
+  border-radius: var(--radius); cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px;
+  border: 1px solid transparent; border-radius: var(--radius);
+  font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-sm { min-height: 38px; padding: 0 13px; font-size: 12.5px; }
+.btn-primary {
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary {
+  background: var(--surface); color: var(--ink); border-color: var(--border-strong);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost {
+  background: transparent; color: var(--ink-secondary); border-color: var(--border);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.mobile-toggle { display: none; }
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px var(--pad-x) 22px;
+}
+.mobile-drawer.is-open { display: flex; flex-direction: column; gap: 2px; }
+.mobile-drawer a {
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  font-size: 15px; font-weight: 500; color: var(--ink);
+}
+.mobile-drawer a:last-of-type { border-bottom: 0; }
+.mobile-drawer-cta { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ── Shared Section Typography ─────────────────────────────────────────────── */
+.section-block { padding: clamp(64px, 8vw, 108px) 0; }
+.section-band {
+  background: var(--bg-band);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 500 11.5px/1.2 var(--font-mono); letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.section-eyebrow .idx { color: var(--accent); font-weight: 500; }
+.section-eyebrow .rule { width: 28px; height: 1px; background: var(--border-strong); }
+
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 32px; margin: 16px 0 clamp(32px, 4vw, 48px);
+}
+.section-header h2 {
+  margin: 0;
+  font: 600 clamp(30px, 4vw, 46px)/1.06 var(--font-display);
+  letter-spacing: -0.035em; color: var(--ink);
+}
+.section-header h2 span { color: var(--accent); }
+.section-aside {
+  max-width: 390px; margin: 0;
+  font-size: 14.5px; line-height: 1.65; color: var(--ink-secondary);
+}
+
+.mono-label {
+  font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+.hero {
+  padding: clamp(44px, 6vw, 82px) 0 clamp(44px, 5vw, 68px);
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 4.5vw, 64px); align-items: center;
+}
+.hero-meta-line {
+  font: 500 11.5px/1.4 var(--font-mono); letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0;
+  font: 600 clamp(38px, 5vw, 64px)/1.02 var(--font-display);
+  letter-spacing: -0.04em; color: var(--ink);
+}
+.hero-role {
+  margin: 14px 0 0;
+  font: 500 clamp(14px, 1.35vw, 17px)/1.5 var(--font-mono);
+  color: var(--ink-secondary);
+}
+.hero-role span { color: var(--accent); padding-inline: 4px; }
+.hero-summary {
+  margin: 20px 0 0; max-width: 540px;
+  font-size: 16px; line-height: 1.7; color: var(--ink-secondary);
+}
+.hero-cta-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px;
+}
+.hero-links {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 18px 24px;
+  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+}
+.hero-links a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; color: var(--ink-secondary);
+  transition: color 0.16s ease;
+}
+.hero-links a:hover { color: var(--accent); }
+
+.hero-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.figure-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.figure-top strong { color: var(--accent); font-weight: 500; }
+.figure-media {
+  position: relative; aspect-ratio: 16 / 9; background: #152229; overflow: hidden;
+}
+.figure-media img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.figure-spec-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.figure-spec-bar div {
+  padding: 10px 13px;
+  border-right: 1px solid var(--border);
+}
+.figure-spec-bar div:last-child { border-right: 0; }
+.figure-spec-bar small {
+  display: block; font: 500 9.5px/1.2 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.figure-spec-bar span {
+  display: block; margin-top: 3px; font: 600 12.5px/1.3 var(--font-display); color: var(--ink);
+}
+.figure-caption {
+  padding: 9px 14px; border-top: 1px solid var(--border);
+  font: 400 11px/1.45 var(--font-mono); color: var(--ink-muted);
+}
+
+/* ── Metrics Strip ─────────────────────────────────────────────────────────── */
+.metrics-strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.metric-cell {
+  padding: 24px 24px 24px 0;
+  border-right: 1px solid var(--border);
+}
+.metric-cell + .metric-cell { padding-left: 24px; }
+.metric-cell:last-child { border-right: 0; padding-right: 0; }
+.metric-cell strong {
+  display: block; font: 600 clamp(26px, 2.8vw, 34px)/1.05 var(--font-display);
+  letter-spacing: -0.04em; color: var(--ink);
+}
+.metric-cell strong em { font-style: normal; color: var(--accent); }
+.metric-cell span {
+  display: block; margin-top: 6px;
+  font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.metric-cell small {
+  display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-secondary);
+}
+
+/* ── About & Confidentiality ───────────────────────────────────────────────── */
+.about-grid {
+  display: grid; grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(28px, 4.5vw, 60px); align-items: start;
+}
+.about-body p {
+  margin: 0 0 16px; font-size: 15.5px; line-height: 1.75; color: var(--ink-secondary);
+}
+.about-body p:last-child { margin-bottom: 0; }
+.about-body strong { color: var(--ink); font-weight: 600; }
+
+.domain-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+}
+.domain-chip {
+  padding: 6px 11px; border: 1px solid var(--border-strong);
+  background: var(--surface); border-radius: var(--radius);
+  font: 500 11.5px/1.2 var(--font-mono); color: var(--ink);
+}
+
+.nda-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.nda-head {
+  display: flex; align-items: center; gap: 10px; color: var(--accent);
+  font: 600 13px/1.3 var(--font-display); letter-spacing: -0.01em;
+}
+.nda-panel p {
+  margin: 12px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-secondary);
+}
+.nda-divider {
+  height: 1px; background: var(--border); margin: 18px 0;
+}
+.nda-meta-list {
+  display: grid; gap: 10px; margin: 0; padding: 0; list-style: none;
+}
+.nda-meta-list li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-size: 13px; color: var(--ink-secondary);
+}
+.nda-meta-list span { color: var(--ink-muted); font: 500 11px/1.2 var(--font-mono); text-transform: uppercase; }
+.nda-meta-list strong { color: var(--ink); font-weight: 600; text-align: right; }
+
+/* ── Interactive FEA Workflow ──────────────────────────────────────────────── */
+.workflow-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.workflow-tabs {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.workflow-tab {
+  appearance: none; border: 0; border-right: 1px solid var(--border);
+  background: transparent; text-align: left; cursor: pointer;
+  padding: 16px 16px 15px; position: relative;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.workflow-tab:last-child { border-right: 0; }
+.workflow-tab:hover { background: var(--surface); }
+.workflow-tab.is-active { background: var(--surface); }
+.workflow-tab.is-active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--accent);
+}
+.workflow-tab small {
+  display: block; font: 500 10.5px/1 var(--font-mono); color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.workflow-tab.is-active small { color: var(--accent); }
+.workflow-tab strong {
+  display: block; font: 600 13.5px/1.25 var(--font-display); color: var(--ink);
+}
+
+.workflow-panel {
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px; padding: clamp(22px, 3vw, 34px); align-items: start;
+}
+.workflow-panel h3 {
+  margin: 6px 0 10px;
+  font: 600 22px/1.2 var(--font-display); letter-spacing: -0.025em; color: var(--ink);
+}
+.workflow-panel p {
+  margin: 0 0 18px; font-size: 14.5px; line-height: 1.7; color: var(--ink-secondary);
+}
+.workflow-checklist {
+  margin: 0; padding: 0; list-style: none; display: grid; gap: 10px;
+}
+.workflow-checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--ink);
+}
+.workflow-checklist li svg { color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+
+.workflow-side {
+  display: grid; gap: 14px;
+}
+.workflow-box {
+  padding: 16px 18px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.workflow-box-warn {
+  background: var(--signal-soft);
+  border-color: color-mix(in srgb, var(--signal) 28%, transparent);
+}
+.workflow-box-warn .mono-label { color: var(--signal); }
+.workflow-box p {
+  margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-secondary);
+}
+.workflow-box strong { color: var(--ink); }
+
+/* ── Experience ────────────────────────────────────────────────────────────── */
+.experience-list { border-top: 1px solid var(--border); }
+.exp-row {
+  display: grid; grid-template-columns: 260px 1fr;
+  gap: clamp(20px, 4vw, 56px);
+  padding: 32px 0; border-bottom: 1px solid var(--border);
+}
+.exp-meta { display: flex; flex-direction: column; gap: 8px; }
+.exp-date {
+  font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--ink-secondary);
+}
+.exp-tenure { font-size: 13px; color: var(--ink-muted); }
+.exp-status {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+  margin-top: 4px; padding: 4px 8px;
+  background: var(--accent-soft); color: var(--accent);
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: var(--radius);
+}
+.exp-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.exp-head h3 {
+  margin: 0; font: 600 22px/1.2 var(--font-display); letter-spacing: -0.025em;
+}
+.exp-company {
+  margin: 4px 0 0; font-size: 14.5px; font-weight: 500; color: var(--accent);
+}
+.exp-company span { color: var(--ink-muted); font-weight: 400; }
+.exp-award-note {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 9px; background: var(--signal-soft); color: var(--signal);
+  font: 500 11px/1.2 var(--font-mono); border-radius: var(--radius); white-space: nowrap;
+}
+.exp-summary {
+  margin: 14px 0 12px; font-size: 15px; line-height: 1.65; color: var(--ink);
+}
+.exp-bullets {
+  margin: 0 0 18px; padding-left: 18px; display: grid; gap: 7px;
+  font-size: 14.5px; line-height: 1.65; color: var(--ink-secondary);
+}
+.exp-bullets li::marker { color: var(--accent); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  padding: 4px 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-secondary);
+  font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.05em;
+  text-transform: uppercase; border-radius: var(--radius);
+}
+
+/* ── Projects & Case Studies ───────────────────────────────────────────────── */
+.filter-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+}
+.filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-tab {
+  appearance: none; cursor: pointer;
+  padding: 8px 14px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink-secondary);
+  font: 500 12.5px/1.2 var(--font-mono); border-radius: var(--radius);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.filter-tab:hover { border-color: var(--accent); color: var(--accent); }
+.filter-tab.is-active {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+
+.project-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.project-card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+.project-media {
+  position: relative; aspect-ratio: 16 / 9; background: #152229; overflow: hidden;
+}
+.project-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.project-card:hover .project-media img { transform: scale(1.03); }
+.project-media-caption {
+  padding: 7px 18px; border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font: 400 10.5px/1.4 var(--font-mono); color: var(--ink-muted);
+}
+.project-body {
+  display: flex; flex-direction: column; flex: 1; padding: 22px 22px 20px;
+}
+.project-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.project-meta strong { color: var(--accent); font-weight: 500; }
+.project-body h3 {
+  margin: 10px 0 4px;
+  font: 600 23px/1.18 var(--font-display); letter-spacing: -0.025em; color: var(--ink);
+}
+.project-role {
+  margin: 0; font-size: 13.5px; font-weight: 500; color: var(--accent);
+}
+.project-desc {
+  margin: 12px 0 18px; font-size: 14.5px; line-height: 1.65; color: var(--ink-secondary);
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.project-footer {
+  margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.project-ext-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 500 12.5px/1 var(--font-mono); color: var(--ink-secondary);
+  transition: color 0.16s ease;
+}
+.project-ext-link:hover { color: var(--accent); }
+.project-status-note {
+  font: 400 11.5px/1 var(--font-mono); color: var(--ink-muted);
+}
+
+/* ── Planned Validation Roadmap ────────────────────────────────────────────── */
+.roadmap-wrap {
+  margin-top: 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.roadmap-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.roadmap-head h3 {
+  margin: 4px 0 0; font: 600 18px/1.2 var(--font-display); letter-spacing: -0.02em;
+}
+.roadmap-badge {
+  padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--signal) 35%, transparent);
+  background: var(--signal-soft); color: var(--signal);
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: var(--radius);
+}
+.roadmap-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.roadmap-table th {
+  text-align: left; padding: 12px 24px;
+  font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+  border-bottom: 1px solid var(--border);
+}
+.roadmap-table td {
+  padding: 15px 24px; border-bottom: 1px solid var(--border);
+  color: var(--ink-secondary); vertical-align: top;
+}
+.roadmap-table tr:last-child td { border-bottom: 0; }
+.roadmap-table td strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+.roadmap-table td small { font-size: 12.5px; color: var(--ink-muted); }
+
+/* ── Skills Matrix ─────────────────────────────────────────────────────────── */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.skill-col {
+  padding: 26px 22px 28px 0;
+  border-right: 1px solid var(--border); min-width: 0;
+}
+.skill-col + .skill-col { padding-left: 22px; }
+.skill-col:last-child { border-right: 0; padding-right: 0; }
+.skill-col-head {
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--accent); margin-bottom: 16px;
+}
+.skill-col-head span { font: 500 11px/1 var(--font-mono); color: var(--ink-muted); }
+.skill-col h3 {
+  margin: 0 0 16px; font: 600 17.5px/1.25 var(--font-display);
+  letter-spacing: -0.02em; min-height: 44px;
+}
+.skill-items { margin: 0; padding: 0; list-style: none; }
+.skill-items li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-top: 1px solid var(--border);
+  font-size: 13.5px; color: var(--ink-secondary);
+}
+.skill-items li.is-core { color: var(--ink); font-weight: 600; }
+.skill-level {
+  font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ink-muted); white-space: nowrap;
+}
+.skill-level.lvl-core { color: var(--accent); }
+.skill-level.lvl-project { color: var(--signal); }
+
+.skill-legend {
+  display: flex; flex-wrap: wrap; gap: 12px 24px;
+  margin-top: 16px; font: 400 12px/1.4 var(--font-mono); color: var(--ink-muted);
+}
+.skill-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
+.dot-core { background: var(--accent); }
+.dot-project { background: var(--signal); }
+
+/* ── Credentials, Awards & Certifications ──────────────────────────────────── */
+.creds-grid {
+  display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: start;
+}
+.cred-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px;
+}
+.edu-row {
+  display: flex; align-items: flex-start; gap: 16px; margin-top: 18px;
+}
+.edu-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); border-radius: var(--radius);
+}
+.edu-row h3 {
+  margin: 4px 0 3px; font: 600 20px/1.2 var(--font-display); letter-spacing: -0.02em;
+}
+.edu-row p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); }
+.edu-gpa {
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.edu-gpa strong {
+  font: 600 28px/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink);
+}
+.edu-gpa strong span { font: 400 14px/1 var(--font-mono); color: var(--ink-muted); }
+
+.award-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.award-list li {
+  display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px;
+  padding: 13px 0; border-top: 1px solid var(--border);
+}
+.award-icon {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  background: var(--surface-subtle); color: var(--accent); border-radius: var(--radius);
+}
+.award-list li.is-highlight .award-icon {
+  background: var(--signal-soft); color: var(--signal);
+}
+.award-list strong { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.award-list small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.award-year { font: 500 11.5px/1 var(--font-mono); color: var(--ink-muted); }
+
+.certs-section { margin-top: 28px; }
+.certs-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px;
+}
+.cert-link {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 16px 18px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.cert-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cert-link strong { display: block; font-size: 13.5px; line-height: 1.38; color: var(--ink); }
+.cert-link small {
+  display: block; margin-top: 5px;
+  font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.cert-link svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
+
+/* ── Published Research ────────────────────────────────────────────────────── */
+.pub-card {
+  display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+  padding: clamp(24px, 3.5vw, 38px);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.pub-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+  font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent);
+}
+.pub-meta span { color: var(--ink-muted); }
+.pub-card h3 {
+  margin: 12px 0 10px; max-width: 780px;
+  font: 600 clamp(20px, 2.4vw, 27px)/1.24 var(--font-display); letter-spacing: -0.025em;
+}
+.pub-authors {
+  margin: 0 0 16px; font-size: 14px; color: var(--ink-secondary);
+}
+.pub-authors strong { color: var(--ink); }
+.pub-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ── Contact & Footer (Always Dark Architectural Close) ────────────────────── */
+.contact-section {
+  background: var(--studio-bg);
+  color: var(--studio-ink);
+  border-top: 1px solid var(--studio-border);
+}
+.contact-section .section-eyebrow { color: var(--studio-muted); }
+.contact-section .section-eyebrow .idx { color: #5ccfd9; }
+.contact-section .section-eyebrow .rule { background: #3b5360; }
+.contact-section .section-header h2 { color: var(--studio-ink); }
+.contact-section .section-header h2 span { color: #5ccfd9; }
+.contact-section .section-aside { color: var(--studio-muted); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 0.92fr;
+  gap: clamp(28px, 5vw, 72px); align-items: start;
+}
+.contact-list { border-top: 1px solid var(--studio-border); }
+.contact-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid var(--studio-border);
+  color: var(--studio-ink);
+  transition: border-color 0.16s ease;
+}
+.contact-row:hover { border-color: #5ccfd9; }
+.contact-row-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--studio-border); color: #5ccfd9;
+  border-radius: var(--radius);
+}
+.contact-row-body { flex: 1; min-width: 0; }
+.contact-row-body small {
+  display: block; font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--studio-muted);
+}
+.contact-row-body strong {
+  display: block; margin-top: 2px; font-size: 14.5px; font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.contact-row-end { color: var(--studio-muted); flex-shrink: 0; }
+.contact-copy-btn {
+  appearance: none; background: transparent; border: 1px solid var(--studio-border);
+  color: #a8bec7; padding: 6px 10px; border-radius: var(--radius);
+  font: 500 11px/1 var(--font-mono); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.contact-copy-btn:hover { border-color: #5ccfd9; color: #5ccfd9; }
+
+.contact-doc-actions {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;
+}
+.contact-doc-actions .btn-primary {
+  background: #5ccfd9; color: #0c191f;
+}
+.contact-doc-actions .btn-primary:hover { background: #81dde6; }
+.contact-doc-actions .btn-ghost {
+  color: var(--studio-ink); border-color: #3a515d;
+}
+.contact-doc-actions .btn-ghost:hover { border-color: #5ccfd9; color: #5ccfd9; }
+
+.contact-form {
+  padding: 26px; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--studio-border); border-radius: var(--radius);
+}
+.form-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 18px; font: 500 11px/1.2 var(--font-mono);
+  letter-spacing: 0.09em; text-transform: uppercase; color: #5ccfd9;
+}
+.form-top span { color: var(--studio-muted); }
+.field { margin-bottom: 15px; }
+.field label {
+  display: block; margin-bottom: 6px; font-size: 12.5px; color: #c5d4da;
+}
+.field input, .field textarea {
+  width: 100%; padding: 11px 12px;
+  background: rgba(8, 15, 19, 0.45);
+  border: 1px solid #304550; border-radius: var(--radius);
+  color: var(--studio-ink); font-size: 14px; outline: 0; resize: vertical;
+  transition: border-color 0.16s ease;
+}
+.field input:focus, .field textarea:focus { border-color: #5ccfd9; }
+.field input::placeholder, .field textarea::placeholder { color: #6f8691; }
+.form-submit {
+  width: 100%; background: #5ccfd9; color: #0b181d; margin-top: 4px;
+}
+.form-submit:hover { background: #81dde6; }
+.form-note {
+  margin: 11px 0 0; font: 400 11px/1.5 var(--font-mono); color: var(--studio-muted);
+}
+
+.site-footer {
+  background: var(--studio-bg);
+  border-top: 1px solid var(--studio-border);
+  color: var(--studio-muted);
+}
+.footer-inner {
+  min-height: 72px; padding-block: 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px 24px;
+  font: 400 11.5px/1.3 var(--font-mono); letter-spacing: 0.05em;
+}
+.footer-brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: var(--studio-ink); font: 700 14px/1 var(--font-display);
+}
+.footer-brand span > span { color: #5ccfd9; }
+.footer-top-link {
+  display: inline-flex; align-items: center; gap: 5px; color: var(--studio-ink);
+}
+.footer-top-link:hover { color: #5ccfd9; }
+
+/* ── Technical Report Drawer Modal ─────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(8, 16, 20, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex; justify-content: flex-end;
+}
+.modal-drawer {
+  width: min(680px, 100vw); height: 100vh;
+  background: var(--surface); color: var(--ink);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto; display: flex; flex-direction: column;
+  animation: slideIn 0.22s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateX(36px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.drawer-header {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 24px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.drawer-body { padding: 0 0 36px; }
+.drawer-media { aspect-ratio: 16 / 9; background: #152229; overflow: hidden; }
+.drawer-media img { width: 100%; height: 100%; object-fit: cover; }
+.drawer-caption {
+  padding: 8px 24px; background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font: 400 11px/1.4 var(--font-mono); color: var(--ink-muted);
+}
+.drawer-content { padding: 24px 24px 0; }
+.drawer-content h2 {
+  margin: 8px 0 4px; font: 600 clamp(24px, 3vw, 30px)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.drawer-role { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--accent); }
+.drawer-section {
+  padding: 16px 0; border-top: 1px solid var(--border);
+}
+.drawer-section h4 {
+  margin: 0 0 6px; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent);
+}
+.drawer-section p {
+  margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--ink-secondary);
+}
+.drawer-section.is-limit h4 { color: var(--signal); }
+.drawer-actions {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  padding-top: 20px; border-top: 1px solid var(--border);
+}
+
+/* ── Toast Notification ────────────────────────────────────────────────────── */
+.toast-msg {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  z-index: 200; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; background: #132026; color: #eef4f6;
+  border: 1px solid #35525e; border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  font: 500 12.5px/1 var(--font-mono);
+  animation: fadeUp 0.2s ease-out;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 1020px) {
+  .desktop-nav { display: none; }
+  .mobile-toggle { display: inline-flex; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .workflow-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .workflow-tab { border-bottom: 1px solid var(--border); }
+  .workflow-panel { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-col:nth-child(2) { border-right: 0; padding-right: 0; }
+  .skill-col:nth-child(3) { padding-left: 0; border-top: 1px solid var(--border); }
+  .skill-col:nth-child(4) { border-top: 1px solid var(--border); }
+  .skill-col h3 { min-height: 0; }
+  .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pub-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 780px) {
+  .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-cell { padding: 18px 16px 18px 0; }
+  .metric-cell:nth-child(2) { border-right: 0; padding-right: 0; }
+  .metric-cell:nth-child(3) { padding-left: 0; border-top: 1px solid var(--border); }
+  .metric-cell:nth-child(4) { border-top: 1px solid var(--border); }
+  .about-grid, .project-grid, .creds-grid, .contact-grid { grid-template-columns: 1fr; }
+  .exp-row { grid-template-columns: 1fr; gap: 12px; }
+  .exp-head { flex-direction: column; gap: 8px; }
+  .workflow-tabs { grid-template-columns: 1fr 1fr; }
+  .roadmap-table { display: block; overflow-x: auto; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .header-resume-btn { display: none; }
+}
+
+@media (max-width: 520px) {
+  .figure-spec-bar { grid-template-columns: 1fr; }
+  .figure-spec-bar div { border-right: 0; border-bottom: 1px solid var(--border); }
+  .figure-spec-bar div:last-child { border-bottom: 0; }
+  .workflow-tabs { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .skill-col, .skill-col + .skill-col {
+    padding: 20px 0; border-right: 0; border-top: 1px solid var(--border);
+  }
+  .skill-col:first-child { border-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── Print-Friendly Portfolio PDF Stylesheet ───────────────────────────────── */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #ffffff; --bg-band: #f7f9fa; --surface: #ffffff; --surface-subtle: #f4f6f7;
+    --ink: #11181c; --ink-secondary: #37464e; --ink-muted: #5a6a72;
+    --border: #ccd5da; --border-strong: #aab6bd; --accent: #0f6b7a;
+    --studio-bg: #ffffff; --studio-ink: #11181c; --studio-muted: #4b5b63;
+    --studio-border: #ccd5da;
+  }
+  .site-header, .contact-form, .hero-cta-row, .filter-tabs, .project-footer .btn,
+  .workflow-tabs, .mobile-drawer, .modal-backdrop, .toast-msg { display: none !important; }
+  body { background: #fff; color: #11181c; font-size: 11pt; }
+  .section-block { padding: 24px 0; }
+  .project-card, .cred-card, .exp-row, .pub-card { break-inside: avoid; box-shadow: none; }
+}
+
+  </style>
+  <script>
+    (function(){try{var s=localStorage.getItem("pa-portfolio-theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Prakadeeshwaran A. — Home">
+        <img src="brandmark.svg" alt="" width="34" height="34" />
+        <span class="brand-text"><strong>PA<span>.</span></strong><small>FEA · CAE · VALIDATION</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#research">Research</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <a class="btn btn-primary btn-sm header-resume-btn" href="prakadeeshwaran-a-resume.pdf" download="Prakadeeshwaran-A-Resume.pdf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Resume</a>
+        <button class="icon-btn mobile-toggle" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#about">About</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#research">Research</a>
+      <div class="mobile-drawer-cta">
+        <a class="btn btn-primary btn-sm" href="prakadeeshwaran-a-resume.pdf" download="Prakadeeshwaran-A-Resume.pdf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download CV</a>
+        <a class="btn btn-secondary btn-sm" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-meta-line">Chennai, India · ePropelled Systems</p>
+          <h1 id="hero-heading">Prakadeeshwaran A.</h1>
+          <p class="hero-role">Simulation &amp; Validation Engineer<span>·</span>Static Structural FEA<span>·</span>ANSYS Mechanical</p>
+          <p class="hero-summary">
+            Structural simulation engineer focused on electric motor components for UGV, UAV, and USV platforms. Combining disciplined FEA setup—CAD idealization, meshing, boundary conditions, and Factor of Safety verification—with an Automobile Engineering foundation and peer-reviewed research.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#projects">Explore Case Studies <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn-secondary" href="prakadeeshwaran-a-resume.pdf" download="Prakadeeshwaran-A-Resume.pdf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download CV</a>
+            <button class="btn btn-ghost" type="button" data-copy="prakadeesh1474@gmail.com" data-label="Email"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Email</button>
+          </div>
+          <div class="hero-links" aria-label="Direct profiles and contact">
+            <a href="https://www.linkedin.com/in/prakadeeshwaran00/" target="_blank" rel="noreferrer noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a href="https://github.com/ItIs-WHAT-ItIs" target="_blank" rel="noreferrer noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a href="mailto:prakadeesh1474@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> prakadeesh1474@gmail.com</a>
+            <a href="tel:+918610533114"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +91 86105 33114</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="figure-top">
+            <span><strong>FIG. 01</strong> · Structural FEA Concept</span>
+            <span>Electric Motor Assembly</span>
+          </div>
+          <div class="figure-media">
+            <img src="images/hero-motor-fea.jpg" alt="Illustrative cutaway visualization of an electric motor stator, rotor, and housing showing a tetrahedral mesh and conceptual stress-concentration gradient." />
+          </div>
+          <div class="figure-spec-bar">
+            <div><small>Platforms</small><span>UGV · UAV · USV</span></div>
+            <div><small>Primary Solver</small><span>ANSYS Mechanical</span></div>
+            <div><small>Core Focus</small><span>Peak Stress &amp; FoS</span></div>
+          </div>
+          <figcaption class="figure-caption">
+            Illustrative engineering visualization. Proprietary employer CAD and simulation results are withheld under NDA.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="Career snapshot">
+      <div class="container metrics-grid">
+        <div class="metric-cell">
+          <strong>~2<em> yrs</em></strong>
+          <span>Engineering Timeline</span>
+          <small>Dec 2024 – Present · 16 mos current role</small>
+        </div>
+        <div class="metric-cell">
+          <strong>03</strong>
+          <span>Mobility Platforms</span>
+          <small>Unmanned ground, aerial &amp; surface motors</small>
+        </div>
+        <div class="metric-cell">
+          <strong>01</strong>
+          <span>Peer-Reviewed Paper</span>
+          <small>AIP Conference Proceedings · 2026</small>
+        </div>
+        <div class="metric-cell">
+          <strong>05</strong>
+          <span>Honors &amp; Rankings</span>
+          <small>Shining Star 2026 · SIH Winner 2023</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & NDA -->
+    <section class="section-block" id="about">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">01</span><span class="rule"></span><span>Engineering Profile</span></div>
+        <div class="section-header">
+          <h2>Built on physics, <span>not contour plots.</span></h2>
+          <p class="section-aside">Bridging core automotive fundamentals with disciplined structural validation for high-reliability electric powertrains.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-body">
+            <p>At <strong>ePropelled Systems</strong> in Chennai, I execute Static Structural FEA on electric motor components deployed across UGV, UAV, and USV platforms. My day-to-day scope spans CAD cleanup and idealization, mesh generation, load and boundary-condition setup, stress and deformation review, and clear validation documentation that informs cross-functional design decisions.</p>
+            <p>Previously, as an <strong>R&amp;D Automotive Trainee at Adrasti Technologies</strong> in Bengaluru, I contributed to competitor EV electrical-system benchmarking, part modelling, early product development, and Bill of Materials preparation—strengthening my system-level view of modern electric mobility.</p>
+            <p>I hold a B.E. in Automobile Engineering from KCG College of Technology (Best Outgoing Student, 2025) and led our BAJA ATV team as Team Manager and Brake System Lead. Long term, I aim to deepen expertise across structural simulation, automotive CAE, fatigue/vibration validation, and vehicle safety.</p>
+            <div class="domain-chips">
+              <span class="domain-chip">Electric Powertrains &amp; EV</span>
+              <span class="domain-chip">UAV / UGV / USV Mobility</span>
+              <span class="domain-chip">Automotive CAE &amp; Safety</span>
+              <span class="domain-chip">Rotating Machinery &amp; Structures</span>
+            </div>
+          </div>
+          <aside class="nda-panel" aria-label="Confidentiality and profile summary">
+            <div class="nda-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Confidentiality &amp; IP Standard</span></div>
+            <p>Proprietary motor geometries, material allowables, load tables, and test results from ePropelled Systems and Adrasti Technologies are strictly excluded. Public case studies focus on methodology, academic projects, and independent studies.</p>
+            <div class="nda-divider"></div>
+            <ul class="nda-meta-list">
+              <li><span>Current Base</span><strong>Chennai, India</strong></li>
+              <li><span>Degree</span><strong>B.E. Automobile (2025)</strong></li>
+              <li><span>Core Tool</span><strong>ANSYS Mechanical</strong></li>
+              <li><span>Focus Areas</span><strong>FEA · CAE · Validation</strong></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow -->
+    <section class="section-block section-band" id="workflow">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">02</span><span class="rule"></span><span>Methodology</span></div>
+        <div class="section-header">
+          <h2>How I approach <span>every FEA model.</span></h2>
+          <p class="section-aside">Select a stage to inspect the checks, assumptions, and failure modes reviewed before signing off a structural recommendation.</p>
+        </div>
+        <div class="workflow-shell">
+          <div class="workflow-tabs" role="tablist" aria-label="FEA workflow stages" id="workflowTabs"></div>
+          <div class="workflow-panel" role="tabpanel" id="workflowPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section-block" id="experience">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">03</span><span class="rule"></span><span>Experience</span></div>
+        <div class="section-header">
+          <h2>Where analysis meets <span>production hardware.</span></h2>
+          <p class="section-aside">Full-time simulation engineering followed by early-career EV benchmarking and product development.</p>
+        </div>
+        <div class="experience-list">
+          <article class="exp-row">
+            <div class="exp-meta">
+              <span class="exp-date">AUG 2025 — PRESENT</span>
+              <span class="exp-tenure">~1 yr 4 mos · Full-Time</span>
+              <span class="exp-status">Current Role</span>
+            </div>
+            <div>
+              <div class="exp-head">
+                <div>
+                  <h3>Simulation &amp; Validation Engineer</h3>
+                  <p class="exp-company">ePropelled Systems Pvt. Ltd. <span>· Chennai, India</span></p>
+                </div>
+                <span class="exp-award-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Shining Star Award · 2026</span>
+              </div>
+              <p class="exp-summary">Owned static structural FEA workflows for electric motor components supporting UGV, UAV, and USV unmanned mobility platforms.</p>
+              <ul class="exp-bullets">
+                <li>Performed Static Structural FEA in ANSYS Mechanical across multiple motor components, identifying peak-stress zones and verifying Factor of Safety against required design criteria.</li>
+                <li>Prepared simulation models (geometry cleanup, meshing, boundary conditions, solver setup), evaluated stress and deformation fields, and documented findings for engineering decision-making.</li>
+                <li>Collaborated with cross-functional design and engineering teams to support iterative motor-design improvements and application-specific validation.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">ANSYS Mechanical</span>
+                <span class="tag">Static Structural FEA</span>
+                <span class="tag">UGV · UAV · USV</span>
+                <span class="tag">FoS Validation</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-meta">
+              <span class="exp-date">DEC 2024 — AUG 2025</span>
+              <span class="exp-tenure">9 mos · Trainee</span>
+            </div>
+            <div>
+              <div class="exp-head">
+                <div>
+                  <h3>R&amp;D Automotive Trainee</h3>
+                  <p class="exp-company">Adrasti Technologies Pvt. Ltd. <span>· Bengaluru, India</span></p>
+                </div>
+              </div>
+              <p class="exp-summary">Contributed to electric-vehicle benchmarking, CAD part modelling, and early product-development documentation.</p>
+              <ul class="exp-bullets">
+                <li>Worked within the Electrical Systems Benchmarking Team to analyze competitor EVs and extract key electrical-system specifications and design parameters.</li>
+                <li>Supported 3D part modelling, product development workflows, and Bill of Materials (BOM) preparation.</li>
+                <li>Investigated emerging EV architectures and technologies, including low-voltage subsystems.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">EV Benchmarking</span>
+                <span class="tag">Part Modelling</span>
+                <span class="tag">BOM Preparation</span>
+                <span class="tag">Low-Voltage Systems</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Case Studies -->
+    <section class="section-block section-band" id="projects">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">04</span><span class="rule"></span><span>Case Studies &amp; Projects</span></div>
+        <div class="section-header">
+          <h2>Academic builds, CFD &amp; <span>published work.</span></h2>
+          <p class="section-aside">Open any card for the structured technical brief—objective, methodology, observations, assumptions, and validation limits.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category" id="filterTabs">
+            <button type="button" class="filter-tab is-active" data-cat="all">All Work (4)</button>
+            <button type="button" class="filter-tab" data-cat="structural">Structural &amp; Auto (1)</button>
+            <button type="button" class="filter-tab" data-cat="cfd">CFD Studies (2)</button>
+            <button type="button" class="filter-tab" data-cat="research">Research &amp; Energy (1)</button>
+          </div>
+          <span class="mono-label">Visuals labeled for transparency</span>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
+
+        <div class="roadmap-wrap">
+          <div class="roadmap-head">
+            <div>
+              <span class="mono-label">Continuous Learning &amp; Open Portfolio</span>
+              <h3>Upcoming Non-Proprietary FEA Benchmarks</h3>
+            </div>
+            <span class="roadmap-badge">Planned · Not Yet Completed</span>
+          </div>
+          <table class="roadmap-table">
+            <thead><tr><th>Benchmark Study</th><th>Planned Toolchain</th><th>Validation Focus</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>L-Bracket Mesh Convergence &amp; 1D Analytical Check</strong><small>Plot element count vs. nominal Von Mises stress (&lt;2% drift) avoiding corner singularities.</small></td>
+                <td>PrePoMax / ANSYS Student</td>
+                <td>Verification</td>
+              </tr>
+              <tr>
+                <td><strong>Automotive Suspension Upright — Static &amp; Revision Study</strong><small>Compare mass vs. Factor of Safety across two rib revisions with remote bearing loads.</small></td>
+                <td>ANSYS Mechanical · CAD</td>
+                <td>Design Optimization</td>
+              </tr>
+              <tr>
+                <td><strong>Open-Geometry Finned Motor Housing — Modal &amp; Thermal-Structural</strong><small>Generic non-proprietary housing assessing natural frequencies and thermal mounting stresses.</small></td>
+                <td>ANSYS Mechanical · CFX</td>
+                <td>Multiphysics</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section-block" id="skills">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">05</span><span class="rule"></span><span>Capabilities</span></div>
+        <div class="section-header">
+          <h2>Tools &amp; methods <span>by real context.</span></h2>
+          <p class="section-aside">No arbitrary percentage bars—every method is tagged by whether it is used in production, project work, independent study, or foundational training.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-col">
+            <div class="skill-col-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>01</span></div>
+            <h3>FEA &amp; Structural Methods</h3>
+            <ul class="skill-items">
+              <li class="is-core"><span>Static Structural Analysis</span><span class="skill-level lvl-core">Production</span></li>
+              <li class="is-core"><span>Stress &amp; Deformation Review</span><span class="skill-level lvl-core">Production</span></li>
+              <li><span>Modal Analysis</span><span class="skill-level">Foundational</span></li>
+              <li><span>Fatigue Analysis</span><span class="skill-level">Foundational</span></li>
+              <li><span>Rotordynamics</span><span class="skill-level">Foundational</span></li>
+              <li><span>Random Vibration</span><span class="skill-level">Foundational</span></li>
+            </ul>
+          </article>
+          <article class="skill-col">
+            <div class="skill-col-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>02</span></div>
+            <h3>Simulation &amp; CAE Software</h3>
+            <ul class="skill-items">
+              <li class="is-core"><span>ANSYS Mechanical</span><span class="skill-level lvl-core">Production</span></li>
+              <li><span>ANSYS CFX</span><span class="skill-level lvl-project">Indep. Study</span></li>
+              <li><span>IPG CarMaker</span><span class="skill-level lvl-project">Project</span></li>
+              <li><span>ANSYS Fluent</span><span class="skill-level">Familiar</span></li>
+              <li><span>PrePoMax</span><span class="skill-level">Familiar</span></li>
+              <li><span>FTI Forming Suite</span><span class="skill-level">Familiar</span></li>
+            </ul>
+          </article>
+          <article class="skill-col">
+            <div class="skill-col-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>03</span></div>
+            <h3>CAD &amp; Geometry Prep</h3>
+            <ul class="skill-items">
+              <li class="is-core"><span>SpaceClaim</span><span class="skill-level lvl-core">Production</span></li>
+              <li><span>Siemens NX</span><span class="skill-level">Familiar</span></li>
+              <li><span>SolidWorks</span><span class="skill-level">Familiar</span></li>
+              <li><span>Fusion 360</span><span class="skill-level">Familiar</span></li>
+              <li><span>AutoCAD</span><span class="skill-level">Familiar</span></li>
+            </ul>
+          </article>
+          <article class="skill-col">
+            <div class="skill-col-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>04</span></div>
+            <h3>Engineering Workflow</h3>
+            <ul class="skill-items">
+              <li class="is-core"><span>Meshing &amp; Model Prep</span><span class="skill-level lvl-core">Production</span></li>
+              <li class="is-core"><span>BCs &amp; Solver Setup</span><span class="skill-level lvl-core">Production</span></li>
+              <li class="is-core"><span>Peak Stress &amp; FoS Checks</span><span class="skill-level lvl-core">Production</span></li>
+              <li class="is-core"><span>Validation Reporting</span><span class="skill-level lvl-core">Production</span></li>
+              <li><span>EV Benchmarking &amp; BOM</span><span class="skill-level lvl-project">R&amp;D Role</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="skill-legend">
+          <span><i class="dot dot-core"></i> Production / daily engineering work</span>
+          <span><i class="dot dot-project"></i> R&amp;D, team project, or independent study</span>
+          <span><i class="dot"></i> Foundational / familiar tooling</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section class="section-block section-band" id="credentials">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">06</span><span class="rule"></span><span>Credentials &amp; Recognition</span></div>
+        <div class="section-header">
+          <h2>Academic grounding &amp; <span>competitive record.</span></h2>
+          <p class="section-aside">Formal degree, national hackathon and motorsport finishes, plus verified technical certifications.</p>
+        </div>
+        <div class="creds-grid">
+          <article class="cred-card">
+            <span class="mono-label">Education · 2021 — 2025</span>
+            <div class="edu-row">
+              <div class="edu-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+              <div>
+                <h3>B.E. Automobile Engineering</h3>
+                <p>KCG College of Technology, Chennai</p>
+                <p style="margin-top:6px;font-size:13px">Best Outgoing Student Award (2025) · Team Manager &amp; Brake Lead, BAJA ATV</p>
+              </div>
+            </div>
+            <div class="edu-gpa">
+              <span class="mono-label">Cumulative GPA</span>
+              <strong>7.73 <span>/ 10.0</span></strong>
+            </div>
+          </article>
+          <article class="cred-card">
+            <span class="mono-label">Awards &amp; Honors</span>
+            <ul class="award-list">
+              <li class="is-highlight"><div class="award-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><strong>Shining Star Award</strong><small>ePropelled Systems Pvt. Ltd.</small></div><span class="award-year">2026</span></li>
+              <li><div class="award-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><strong>Best Outgoing Student Award</strong><small>KCG College of Technology</small></div><span class="award-year">2025</span></li>
+              <li><div class="award-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><strong>SAEINDIA BAJA · AIR #26</strong><small>SAEINDIA</small></div><span class="award-year">2025</span></li>
+              <li><div class="award-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><strong>Mega ATV Champions · AIR #6</strong><small>Autosports India</small></div><span class="award-year">2024</span></li>
+              <li class="is-highlight"><div class="award-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><strong>Smart India Hackathon Winner</strong><small>AICTE &amp; Ministry of Education</small></div><span class="award-year">2023</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="certs-section">
+          <span class="mono-label">Certifications &amp; Technical Courses</span>
+          <div class="certs-grid">
+            <a class="cert-link" href="https://innovation.ansys.com/badges/badge/Z2V0dGluZy1zdGFydGVkLXdpdGgtYW5zeXMtbWVjaGFuaWNhbC00NjE0" target="_blank" rel="noreferrer noopener"><div><strong>Getting Started with Ansys Mechanical</strong><small>ANSYS Innovation Space</small></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="cert-link" href="https://innovation.ansys.com/badges/badge/c3RydWN0dXJhbC1ib3VuZGFyeS1jb25kaXRpb25zLTE5MDM%3D" target="_blank" rel="noreferrer noopener"><div><strong>Structural Boundary Conditions</strong><small>ANSYS Innovation Space</small></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="cert-link" href="https://archive.nptel.ac.in/content/noc/NOC23/SEM2/Ecertificates/112/noc23-me123/Course/NPTEL23ME123S4533171010005540.pdf" target="_blank" rel="noreferrer noopener"><div><strong>Product Design and Development</strong><small>NPTEL</small></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="cert-link" href="https://archive.nptel.ac.in/content/noc/NOC24/SEM1/Ecertificates/112/noc24-me15/Course/NPTEL24ME15S65341054130321066.pdf" target="_blank" rel="noreferrer noopener"><div><strong>Operations Management</strong><small>NPTEL</small></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="cert-link" href="https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted" target="_blank" rel="noreferrer noopener"><div><strong>MATLAB Onramp</strong><small>MathWorks</small></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="section-block" id="research">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">07</span><span class="rule"></span><span>Publication</span></div>
+        <div class="section-header">
+          <h2>Peer-reviewed <span>research record.</span></h2>
+          <p class="section-aside">Published in AIP Conference Proceedings, documenting the fabricated piezoelectric speed-bump concept.</p>
+        </div>
+        <article class="pub-card">
+          <div>
+            <div class="pub-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg> AIP Conference Proceedings 3445(1), 030015 <span>· Published 10 June 2026</span></div>
+            <h3>Energy harvesting from speed bump using piezoelectric technology: A sustainable approach for urban infrastructure</h3>
+            <p class="pub-authors">T. Mothilal, C. Aashish, Charles Godwin, S. Jehan, <strong>A. Prakadeeshwaran</strong>, and S. Sanjay</p>
+            <div class="pub-actions">
+              <a class="btn btn-primary btn-sm" href="https://doi.org/10.1063/5.0340894" target="_blank" rel="noreferrer noopener">Read on AIP Publishing <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <button class="btn btn-secondary btn-sm" type="button" id="copyCitationBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Citation</button>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <span class="mono-label">DOI Identifier</span>
+            <p style="margin:6px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--accent)">10.1063/5.0340894</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-block contact-section" id="contact">
+      <div class="container">
+        <div class="section-eyebrow"><span class="idx">08</span><span class="rule"></span><span>Contact</span></div>
+        <div class="section-header">
+          <h2>Let’s talk <span>simulation &amp; CAE.</span></h2>
+          <p class="section-aside">Open to conversations on FEA, structural validation, automotive CAE, and EV powertrain roles or technical collaboration.</p>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                <a class="contact-row-body" href="mailto:prakadeesh1474@gmail.com"><small>Email</small><strong>prakadeesh1474@gmail.com</strong></a>
+                <button class="contact-copy-btn" type="button" data-copy="prakadeesh1474@gmail.com" data-label="Email"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+              </div>
+              <a class="contact-row" href="tel:+918610533114">
+                <span class="contact-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="contact-row-body"><small>Phone</small><strong>+91 86105 33114</strong></span>
+                <span class="contact-row-end"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              </a>
+              <a class="contact-row" href="https://www.linkedin.com/in/prakadeeshwaran00/" target="_blank" rel="noreferrer noopener">
+                <span class="contact-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
+                <span class="contact-row-body"><small>LinkedIn</small><strong>linkedin.com/in/prakadeeshwaran00</strong></span>
+                <span class="contact-row-end"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              </a>
+              <a class="contact-row" href="https://github.com/ItIs-WHAT-ItIs" target="_blank" rel="noreferrer noopener">
+                <span class="contact-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+                <span class="contact-row-body"><small>GitHub</small><strong>github.com/ItIs-WHAT-ItIs</strong></span>
+                <span class="contact-row-end"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              </a>
+              <div class="contact-row">
+                <span class="contact-row-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <span class="contact-row-body"><small>Location</small><strong>Chennai, Tamil Nadu, India</strong></span>
+              </div>
+            </div>
+            <div class="contact-doc-actions">
+              <a class="btn btn-primary" href="prakadeeshwaran-a-resume.pdf" download="Prakadeeshwaran-A-Resume.pdf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download Resume (PDF)</a>
+              <button class="btn btn-ghost" type="button" onclick="window.print()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect width="12" height="8" x="6" y="14" rx="1"/></svg> Print / Save Portfolio PDF</button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-top"><strong>Quick Enquiry</strong><span>Opens Mail App</span></div>
+            <div class="field"><label for="cName">Your name</label><input id="cName" type="text" placeholder="Recruiter or hiring manager" required /></div>
+            <div class="field"><label for="cEmail">Work email</label><input id="cEmail" type="email" placeholder="you@company.com" required /></div>
+            <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" placeholder="Role, team, or engineering problem you'd like to discuss…" required></textarea></div>
+            <button class="btn form-submit" type="submit">Prepare Email Draft <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+            <p class="form-note">Opens your default email client pre-addressed to prakadeesh1474@gmail.com. No data is stored on this site.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#top"><img src="brandmark.svg" alt="" width="28" height="28" /><span>PA<span>.</span></span></a>
+      <span>SIMULATION · VALIDATION · AUTOMOTIVE CAE</span>
+      <span>© 2026 PRAKADEESHWARAN A. · 13°04′N 80°17′E</span>
+      <a class="footer-top-link" href="#top">Top <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- Slide-over Technical Brief Drawer -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="modal-drawer">
+      <div class="drawer-header">
+        <span class="mono-label" id="drawerCode"></span>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="Close technical brief"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toast" role="status" aria-live="polite" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5ccfd9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="toastText"></span></div>
+
+  <script>
+    const STUDIES = [
+      {
+        id: "baja-atv", code: "STR—01", category: "structural", categoryLabel: "Structural & Automotive",
+        contextLabel: "SAEINDIA BAJA · Team Project", title: "All-Terrain Vehicle & Roll-Cage FEA",
+        role: "Team Manager & Brake System Lead", image: "images/baja-rollcage-fea.jpg",
+        imageAlt: "Illustrative isometric visualization of an off-road BAJA ATV tubular spaceframe roll-cage finite element mesh.",
+        caption: "Illustrative visual · original team CAD and solver files kept offline",
+        summary: "Led overall team execution and the brake-system subsystem for a competitive off-road ATV, combining IPG CarMaker vehicle modelling with finite element structural evaluation of the tubular roll cage.",
+        tags: ["Roll-Cage FEA", "IPG CarMaker", "Brake System", "Team Leadership"],
+        objective: "Design, fabricate, and validate an off-road all-terrain vehicle for national endurance competitions (SAEINDIA BAJA AIR #26 and Mega ATV AIR #6), while evaluating roll-cage structural response under specified loading conditions.",
+        ownership: "Served as Team Manager and Brake System Lead. Coordinated subsystem integration, led the brake-system team, built vehicle-level models in IPG CarMaker, and developed the finite element model of the roll cage.",
+        methodology: "Combined vehicle dynamics modelling in IPG CarMaker with finite element modelling of the tubular roll-cage structure to inspect load transfer, stiffness, and structural response under defined impact/loading scenarios.",
+        observations: "The FEA structural-response evaluation directly informed design optimization iterations on the roll cage before fabrication. Contributed to AIR #6 at Mega ATV Champions (2024) and AIR #26 at SAEINDIA BAJA (2025).",
+        limitations: "Specific tube grades, load-case magnitudes, mesh densities, and numerical stress/FoS outputs from the competition report are not published here, and no values are estimated retrospectively.",
+        nextStep: "Publish a sanitized open-geometry tubular frame benchmark study with documented mesh-convergence curve and analytical beam-theory check.",
+        artifactNote: "Competition CAD · Offline Archive"
+      },
+      {
+        id: "piezo-bump", code: "RES—02", category: "research", categoryLabel: "Research & Energy",
+        contextLabel: "AIP Conf. Proc. · Peer-Reviewed", title: "Piezo Bump: Energy-Harvesting Speed Bump",
+        role: "Researcher & Fabricator · Co-Author", image: "images/piezo-speedbump.jpg",
+        imageAlt: "Illustrative 3D cutaway visualization of a piezoelectric energy-harvesting speed bump prototype.",
+        caption: "Illustrative cutaway concept · full publication available via DOI",
+        summary: "Developed and fabricated a sustainable urban speed-bump prototype that converts mechanical wheel loading into electricity using piezoelectric sensors. Published in AIP Conference Proceedings (2026).",
+        tags: ["Piezoelectric Sensors", "Energy Harvesting", "Fabrication", "AIP Published"],
+        objective: "Design and fabricate a sustainable speed-bump mechanism capable of harvesting electrical energy from repetitive vehicular mechanical loading for urban infrastructure applications.",
+        ownership: "Co-authored the research paper (listed as A. Prakadeeshwaran) and contributed hands-on as researcher and fabricator on the prototype assembly.",
+        methodology: "Integrated piezoelectric sensor elements into a speed-bump concept designed to transmit compressive vehicle load into electrical output for sustainable harvesting.",
+        observations: "Peer-reviewed and published in AIP Conference Proceedings 3445(1), 030015 (10 June 2026) under DOI 10.1063/5.0340894.",
+        limitations: "Measured electrical output, conditioning-circuit schematics, and cyclic durability test metrics are maintained in the published article rather than duplicated here without full test conditions.",
+        nextStep: "Pair the fabricated load-transfer concept with a transient structural & fatigue FEA study on the elastomer cap and return-spring assembly.",
+        externalHref: "https://doi.org/10.1063/5.0340894", externalLabel: "View AIP Publication (DOI)", artifactNote: "DOI 10.1063/5.0340894"
+      },
+      {
+        id: "cfd-duct", code: "CFD—01", category: "cfd", categoryLabel: "CFD Studies",
+        contextLabel: "Independent Study · ANSYS CFX", title: "Internal Duct Airflow Study",
+        role: "Independent CFD Analyst", image: "images/cfd-duct-airflow.jpg",
+        imageAlt: "Illustrative CFD streamline visualization of airflow passing through a curved transition duct.",
+        caption: "Illustrative internal-flow visual · representative of ANSYS CFX velocity study",
+        summary: "Evaluated internal airflow distribution through a curved duct using ANSYS CFX, inspecting velocity contours to locate low-velocity pockets, flow non-uniformity, and bend-induced separation or recirculation.",
+        tags: ["ANSYS CFX", "Internal Flow", "Velocity Contours", "Recirculation"],
+        objective: "Examine internal airflow uniformity through a duct geometry and identify geometric features contributing to low-velocity dead zones, flow separation, or recirculation.",
+        ownership: "Performed independently end-to-end to broaden multiphysics intuition alongside core structural FEA work.",
+        methodology: "Set up an internal-flow Computational Fluid Dynamics study in ANSYS CFX and post-processed cross-sectional velocity contours (m/s) along the duct path.",
+        observations: "Contour review highlighted velocity gradients across geometric transitions, pinpointing regions susceptible to flow separation and uneven distribution.",
+        limitations: "Original solver setup files, turbulence-model selection, mesh y+ metrics, and quantitative pressure-drop numbers are omitted from this web summary.",
+        nextStep: "Document a complete reproducible benchmark with inlet/outlet BCs, grid-independence check, and pressure-drop comparison before/after guide vanes.",
+        artifactNote: "Independent Study · ANSYS CFX"
+      },
+      {
+        id: "cfd-suv", code: "CFD—02", category: "cfd", categoryLabel: "CFD Studies",
+        contextLabel: "Independent Study · ANSYS CFX", title: "External Aerodynamics Study of an SUV",
+        role: "Independent CFD Analyst", image: "images/cfd-suv-aero.jpg",
+        imageAlt: "Illustrative side-profile external aerodynamics CFD visualization of velocity streamlines over an SUV body.",
+        caption: "Illustrative wind-tunnel visual · SUV streamline study",
+        summary: "Conducted an external-flow CFD study on an SUV body in ANSYS CFX, analyzing velocity-colored streamlines across the front profile, roof, underbody, and rear wake to understand drag-relevant separation behavior.",
+        tags: ["ANSYS CFX", "External Aero", "Streamlines", "Wake Analysis"],
+        objective: "Investigate external airflow behavior around an SUV silhouette to understand flow acceleration zones, boundary-layer separation regions, and rear wake structure.",
+        ownership: "Executed independently as an automotive-aerodynamics study aligned with B.E. Automobile Engineering training.",
+        methodology: "Ran an external airflow simulation in ANSYS CFX and inspected velocity-colored streamlines over four key zones: front fascia, roof curve, underbody clearance, and rear hatch.",
+        observations: "Qualitative streamline visualization clarified where incoming air accelerates over the roof profile and detaches downstream to form the trailing wake region.",
+        limitations: "Drag/lift coefficients (Cd/Cl), wind-tunnel validation data, domain blockage ratios, and mesh refinement figures are not published for this conceptual study.",
+        nextStep: "Re-run on an open automotive benchmark body (e.g., Ahmed or DrivAer geometry) to validate Cd against published experimental data.",
+        artifactNote: "Independent Study · ANSYS CFX"
+      }
+    ];
+
+    const STAGES = [
+      {
+        step: "01", shortTitle: "Geometry & Prep", title: "CAD Preparation & Engineering Idealization",
+        desc: "Accurate simulation starts before meshing. Every CAD model is cleaned, defeaturing non-load-bearing cosmetics while keeping stress-critical fillets, contact seats, and fastener interfaces intact.",
+        checks: ["Repair sliver faces, gaps, and interference in SpaceClaim / CAD", "Verify consistent unit systems (mm–MPa–N vs. m–Pa–N) upfront", "Select appropriate idealization (solid, shell, beam, or symmetry planes)"],
+        pitfall: "Deleting load-bearing corner fillets to simplify geometry creates artificial sharp corners and misleading infinite stress spikes.",
+        deliverable: "Simulation-ready geometry with documented simplifications."
+      },
+      {
+        step: "02", shortTitle: "Meshing & Quality", title: "Targeted Discretization & Element Quality",
+        desc: "Mesh density follows stress gradients, not uniform refinement. Critical bores, keyways, and welded junctions receive local sizing while global quality metrics are audited before solving.",
+        checks: ["Prioritize structured hex/sweep meshes where geometry permits", "Refine locally at high-gradient zones, fillets, and contact regions", "Check skewness, aspect ratio, Jacobian, and element order"],
+        pitfall: "Accepting a software's default coarse mesh without checking quality or sensitivity yields untrustworthy peak stress values.",
+        deliverable: "Verified mesh report & local-refinement rationale."
+      },
+      {
+        step: "03", shortTitle: "Loads & BCs", title: "Realistic Load Paths & Boundary Conditions",
+        desc: "Boundary conditions dictate whether a model behaves like real hardware or a textbook artifact. Supports and contacts are defined to avoid over-constraining thermal or structural expansion.",
+        checks: ["Confirm load magnitudes, directions, and application faces against specs", "Use remote displacements / cylindrical supports instead of blind Fixed Supports", "Review bonded vs. frictional / no-separation contact assumptions"],
+        pitfall: "Applying a rigid Fixed Support to a razor-thin edge over-constrains stiffness and produces artificial edge stress singularities.",
+        deliverable: "Annotated load-case & boundary-condition schematic."
+      },
+      {
+        step: "04", shortTitle: "Solver & Checks", title: "Solver Execution & Sanity Verification",
+        desc: "Never trust a contour plot at face value. Before interpreting peak stresses, equilibrium reaction forces, deformation shape, and material linearity assumptions are checked systematically.",
+        checks: ["Verify reaction force sum matches applied external load equilibrium", "Inspect exaggerated deformation shape for unintended rigid-body motion", "Cross-check peak stress against material yield / allowable limits and hand checks"],
+        pitfall: "Reading red contour pixels on a single node without distinguishing true nominal stress from a numerical singularity.",
+        deliverable: "Equilibrium-checked solution with peak stress & deformation plots."
+      },
+      {
+        step: "05", shortTitle: "FoS & Report", title: "Design Feedback & Validation Documentation",
+        desc: "In a professional design office, the engineering report is the product. Results translate directly into Factor of Safety (FoS) clearance, rib/fillet recommendations, and actionable design reviews.",
+        checks: ["Compare calculated peak stress against target Factor of Safety criteria", "Translate findings into concrete CAD design-change suggestions", "Record assumptions, exclusions, and physical-test follow-up needs"],
+        pitfall: "Delivering raw screenshots without stating whether the part passes or what revision is recommended.",
+        deliverable: "Decision-ready validation report for cross-functional sign-off."
+      }
+    ];
+
+    const APA = "Mothilal, T., Aashish, C., Godwin, C., Jehan, S., Prakadeeshwaran, A., & Sanjay, S. (2026). Energy harvesting from speed bump using piezoelectric technology: A sustainable approach for urban infrastructure. AIP Conference Proceedings, 3445(1), 030015. https://doi.org/10.1063/5.0340894";
+
+    // Toast
+    let toastTimer;
+    const toastEl = document.getElementById("toast");
+    const toastText = document.getElementById("toastText");
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.hidden = true, 2500);
+    }
+    function copyValue(val, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(label + " copied")).catch(() => showToast(label + ": " + val));
+      } else { showToast(label + ": " + val); }
+    }
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => copyValue(btn.dataset.copy, btn.dataset.label));
+    });
+    document.getElementById("copyCitationBtn").addEventListener("click", () => copyValue(APA, "APA Citation"));
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.innerHTML = isDark ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>` : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+      themeBtn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    }
+    syncThemeIcon();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("pa-portfolio-theme", next); } catch(e) {}
+      syncThemeIcon();
+    });
+
+    // Mobile nav
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.innerHTML = open ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>` : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+    });
+    mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      mobileDrawer.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+    }));
+
+    // Interactive Workflow
+    const wfTabs = document.getElementById("workflowTabs");
+    const wfPanel = document.getElementById("workflowPanel");
+    let wfIdx = 0;
+    function renderWorkflow() {
+      wfTabs.innerHTML = STAGES.map((s, i) => `
+        <button type="button" role="tab" aria-selected="${i===wfIdx}" class="workflow-tab${i===wfIdx?' is-active':''}" data-i="${i}">
+          <small>STAGE ${s.step}</small><strong>${s.shortTitle}</strong>
+        </button>`).join("");
+      const s = STAGES[wfIdx];
+      wfPanel.innerHTML = `
+        <div>
+          <span class="mono-label">Stage ${s.step} of 05</span>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <ul class="workflow-checklist">${s.checks.map(c => `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>${c}</span></li>`).join("")}</ul>
+        </div>
+        <div class="workflow-side">
+          <div class="workflow-box workflow-box-warn">
+            <span class="mono-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Pitfall Avoided</span>
+            <p>${s.pitfall}</p>
+          </div>
+          <div class="workflow-box">
+            <span class="mono-label">Output Deliverable</span>
+            <p><strong>${s.deliverable}</strong></p>
+          </div>
+        </div>`;
+      wfTabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        wfIdx = Number(b.dataset.i);
+        renderWorkflow();
+      }));
+    }
+    renderWorkflow();
+
+    // Case Studies & Filter
+    const grid = document.getElementById("projectGrid");
+    const filterTabs = document.getElementById("filterTabs");
+    let activeCat = "all";
+    function renderProjects() {
+      const list = activeCat === "all" ? STUDIES : STUDIES.filter(s => s.category === activeCat);
+      grid.innerHTML = list.map(s => `
+        <article class="project-card">
+          <div class="project-media"><img src="${s.image}" alt="${s.imageAlt}" /></div>
+          <div class="project-media-caption">${s.caption}</div>
+          <div class="project-body">
+            <div class="project-meta"><span><strong>${s.code}</strong> · ${s.categoryLabel}</span><span>${s.contextLabel}</span></div>
+            <h3>${s.title}</h3>
+            <p class="project-role">${s.role}</p>
+            <p class="project-desc">${s.summary}</p>
+            <div class="project-tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <div class="project-footer">
+              <button class="btn btn-secondary btn-sm" type="button" data-open="${s.id}">Open Technical Brief <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              ${s.externalHref
+                ? `<a class="project-ext-link" href="${s.externalHref}" target="_blank" rel="noreferrer noopener">DOI Paper <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>`
+                : `<span class="project-status-note">${s.artifactNote}</span>`}
+            </div>
+          </div>
+        </article>`).join("");
+      grid.querySelectorAll("[data-open]").forEach(btn => btn.addEventListener("click", () => openDrawer(btn.dataset.open)));
+    }
+    filterTabs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      filterTabs.querySelectorAll("button").forEach(b => b.classList.toggle("is-active", b === btn));
+      renderProjects();
+    }));
+    renderProjects();
+
+    // Drawer Modal
+    const backdrop = document.getElementById("modalBackdrop");
+    const drawerCode = document.getElementById("drawerCode");
+    const drawerBody = document.getElementById("drawerBody");
+    const drawerClose = document.getElementById("drawerClose");
+    function openDrawer(id) {
+      const s = STUDIES.find(x => x.id === id);
+      if (!s) return;
+      drawerCode.textContent = s.code + " · Technical Project Brief";
+      drawerBody.innerHTML = `
+        <div class="drawer-media"><img src="${s.image}" alt="${s.imageAlt}" /></div>
+        <div class="drawer-caption">${s.caption}</div>
+        <div class="drawer-content">
+          <span class="mono-label">${s.contextLabel}</span>
+          <h2 id="drawerTitle">${s.title}</h2>
+          <p class="drawer-role">${s.role}</p>
+          <div class="drawer-section"><h4>01 · Objective &amp; Scope</h4><p>${s.objective}</p></div>
+          <div class="drawer-section"><h4>02 · Role &amp; Ownership</h4><p>${s.ownership}</p></div>
+          <div class="drawer-section"><h4>03 · Engineering Approach &amp; Tools</h4><p>${s.methodology}</p></div>
+          <div class="drawer-section"><h4>04 · Key Observations &amp; Outcomes</h4><p>${s.observations}</p></div>
+          <div class="drawer-section is-limit"><h4>05 · Assumptions &amp; Limitations</h4><p>${s.limitations}</p></div>
+          <div class="drawer-section"><h4>06 · Next Validation Step</h4><p>${s.nextStep}</p></div>
+          <div class="drawer-actions">
+            ${s.externalHref ? `<a class="btn btn-primary btn-sm" href="${s.externalHref}" target="_blank" rel="noreferrer noopener">${s.externalLabel} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>` : ""}
+            <button class="btn btn-secondary btn-sm" type="button" id="innerCloseBtn">Close Brief</button>
+          </div>
+        </div>`;
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("innerCloseBtn").addEventListener("click", closeDrawer);
+    }
+    function closeDrawer() {
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+    drawerClose.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+    // Contact Form
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+      const subject = encodeURIComponent("Engineering enquiry from " + (name || "a recruiter"));
+      const body = encodeURIComponent("Name: " + name + "\nReply to: " + email + "\n\n" + msg);
+      window.location.href = "mailto:prakadeesh1474@gmail.com?subject=" + subject + "&body=" + body;
+      showToast("Opening your email client…");
+    });
+  </script>
+</body>
+</html>
