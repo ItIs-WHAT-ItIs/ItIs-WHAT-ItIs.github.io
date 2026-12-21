@@ -1028,6 +1028,8 @@ a { color: inherit; text-decoration: none; }
   <script>
     (function(){try{var s=localStorage.getItem("pa-portfolio-theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();
   </script>
+  <script data-goatcounter="https://prakadeeshwaran.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1641,7 +1643,13 @@ a { color: inherit; text-decoration: none; }
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.hidden = true, 2500);
     }
+    function trackEvent(path, title) {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: path, title: title, event: true });
+      }
+    }
     function copyValue(val, label) {
+      trackEvent("copy-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "Copy " + label);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(() => showToast(label + " copied")).catch(() => showToast(label + ": " + val));
       } else { showToast(label + ": " + val); }
@@ -1650,6 +1658,18 @@ a { color: inherit; text-decoration: none; }
       btn.addEventListener("click", () => copyValue(btn.dataset.copy, btn.dataset.label));
     });
     document.getElementById("copyCitationBtn").addEventListener("click", () => copyValue(APA, "APA Citation"));
+    document.querySelectorAll('a[href$="prakadeeshwaran-a-resume.pdf"]').forEach(a => {
+      a.addEventListener("click", () => trackEvent("resume-download", "Resume PDF Download"));
+    });
+    document.querySelectorAll('a[href*="linkedin.com"]').forEach(a => {
+      a.addEventListener("click", () => trackEvent("outbound-linkedin", "LinkedIn Click"));
+    });
+    document.querySelectorAll('a[href*="github.com/ItIs-WHAT-ItIs"]').forEach(a => {
+      a.addEventListener("click", () => trackEvent("outbound-github", "GitHub Click"));
+    });
+    document.querySelectorAll('a[href*="doi.org/10.1063/5.0340894"]').forEach(a => {
+      a.addEventListener("click", () => trackEvent("outbound-doi", "AIP DOI Click"));
+    });
 
     // Theme toggle
     const themeBtn = document.getElementById("themeBtn");
@@ -1755,6 +1775,7 @@ a { color: inherit; text-decoration: none; }
     function openDrawer(id) {
       const s = STUDIES.find(x => x.id === id);
       if (!s) return;
+      trackEvent("project-brief-" + s.id, "Brief: " + s.title);
       drawerCode.textContent = s.code + " · Technical Project Brief";
       drawerBody.innerHTML = `
         <div class="drawer-media"><img src="${s.image}" alt="${s.imageAlt}" /></div>
@@ -1794,6 +1815,7 @@ a { color: inherit; text-decoration: none; }
       const msg = document.getElementById("cMsg").value.trim();
       const subject = encodeURIComponent("Engineering enquiry from " + (name || "a recruiter"));
       const body = encodeURIComponent("Name: " + name + "\nReply to: " + email + "\n\n" + msg);
+      trackEvent("contact-email-draft", "Contact Email Draft");
       window.location.href = "mailto:prakadeesh1474@gmail.com?subject=" + subject + "&body=" + body;
       showToast("Opening your email client…");
     });
