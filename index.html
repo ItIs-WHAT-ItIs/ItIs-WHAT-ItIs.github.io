@@ -1614,53 +1614,34 @@ a { color: inherit; text-decoration: none; }
         role: "Team Manager & Brake System Lead · Inferno Racing Team-IRC", image: "images/baja-rollcage-actual.jpg",
         imageAlt: "Actual ANSYS Mechanical FEA contour plots of the Inferno Racing Team BAJA SAEINDIA 2025 AISI 4130 tubular roll cage across front impact, torsional, and rollover load cases.",
         caption: "Actual ANSYS Mechanical FEA plots · Inferno Racing Team-IRC (BAJA SAEINDIA 2025)",
-        summary: "Led team execution and the brake subsystem for KCG College of Technology’s BAJA SAEINDIA 2025 ATV (AIR #26; Mega ATV AIR #6). Validated the AISI 4130 roll cage across 6 structural load cases (2.14M tetra elements, FoS 1.61–2.82) plus suspension, steering, hub, brake-rotor thermal, and drivetrain subsystems.",
-        tags: ["ANSYS Mechanical", "Fusion 360", "IPG CarMaker", "AISI 4130 · 6 Load Cases"],
+        summary: "Led team execution and the brake subsystem for KCG College of Technology’s BAJA SAEINDIA 2025 ATV (AIR #26; Mega ATV AIR #6). Evaluated the AISI 4130 roll cage across structural load cases alongside suspension, steering, wheel hub, brake-rotor thermal, and drivetrain assemblies.",
+        tags: ["ANSYS Mechanical", "Fusion 360", "IPG CarMaker", "Roll-Cage FEA"],
         gallery: [
-          { label: "Front Impact", src: "images/baja-gallery-front.jpg", caption: "Front Impact (9,912.5 N · 4.04 G) — Total Deformation 4.22 mm | Von Mises Stress 195 MPa | FoS 2.35" },
-          { label: "Torsional", src: "images/baja-gallery-torsion.jpg", caption: "Torsional Analysis (1,471.5 N · 0.60 G) — Total Deformation 4.537 mm | Von Mises Stress 286.12 MPa | FoS 1.61" },
-          { label: "Rollover", src: "images/baja-gallery-rollover.jpg", caption: "Rollover Impact (2,770.6 N · 1.12 G) — Total Deformation 1.019 mm | Von Mises Stress 175.2 MPa | FoS 2.62" },
-          { label: "Boundary Cond.", src: "images/baja-gallery-bc.jpg", caption: "ANSYS Mechanical load & support setup — Front Impact (9,912.5 N) and Rear Impact (6,608.3 N) boundary conditions" },
-          { label: "A-Arm FEA", src: "images/baja-gallery-aarm.jpg", caption: "Suspension A-Arm (AISI 4130) — 3D tetra mesh (25,450 elements) and Von Mises stress 158.6 MPa | FoS 2.90" },
-          { label: "Rotors Thermal", src: "images/baja-gallery-rotor.jpg", caption: "Brake Rotor Steady-State Thermal (AISI 1018) — Front Rotor 113.19 °C max | Rear Rotor 105.89 °C max" }
+          { label: "Front Impact", src: "images/baja-gallery-front.jpg", caption: "Front Impact — Total Deformation & Von Mises Stress contours (ANSYS Mechanical)" },
+          { label: "Torsional", src: "images/baja-gallery-torsion.jpg", caption: "Torsional Analysis — Total Deformation & Von Mises Stress contours (ANSYS Mechanical)" },
+          { label: "Rollover", src: "images/baja-gallery-rollover.jpg", caption: "Rollover Impact — Total Deformation & Von Mises Stress contours (ANSYS Mechanical)" },
+          { label: "Boundary Cond.", src: "images/baja-gallery-bc.jpg", caption: "ANSYS Mechanical boundary conditions — Front Impact & Rear Impact load setup" },
+          { label: "A-Arm FEA", src: "images/baja-gallery-aarm.jpg", caption: "Suspension A-Arm (AISI 4130) — 3D tetra mesh & Von Mises stress contour" },
+          { label: "Rotors Thermal", src: "images/baja-gallery-rotor.jpg", caption: "Front & Rear Brake Rotors — Steady-State Thermal distribution (ANSYS Mechanical)" }
         ],
         specs: [
           { label: "Chassis Material", value: "AISI 4130 Steel" },
-          { label: "Tube Section", value: "Ø29.2 × 1.65 mm" },
-          { label: "Roll-Cage Mesh", value: "2.14M Tetra (5 mm)" },
-          { label: "Yield / UTS", value: "460 / 560 MPa" }
+          { label: "Analysis Scope", value: "Static & Thermal FEA" },
+          { label: "Roll-Cage Cases", value: "6 Load Cases" },
+          { label: "Subsystems", value: "Chassis · Susp. · Brakes" }
         ],
-        objective: "Design, simulate, fabricate, and validate a competitive off-road ATV (250 kg total mass with driver, 15.8 m/s max velocity) for BAJA SAEINDIA 2025. Structural validation covered front, rear, side, rollover, bump, and torsional roll-cage load cases alongside key suspension, steering, hub, brake, and drivetrain assemblies.",
+        objective: "Design, simulate, fabricate, and validate a competitive off-road all-terrain vehicle for BAJA SAEINDIA 2025. Evaluation covered front, rear, side, rollover, bump, and torsional roll-cage load cases alongside key suspension, steering, wheel hub, brake, and drivetrain assemblies.",
         ownership: "Served as Team Manager and Brake System Lead for Inferno Racing Team-IRC (Team ID: 251007, KCG College of Technology). Directed subsystem integration, led the brake-system team, performed vehicle modelling in IPG CarMaker, and supported finite element evaluation of the roll cage and critical assemblies prior to fabrication.",
         toolsList: [
-          { name: "ANSYS Mechanical (2023 R1)", detail: "Static Structural FEA (roll cage, wheel hubs, rotors, rack & pinion, spool drive) & Steady-State Thermal analysis on brake rotors." },
+          { name: "ANSYS Mechanical (2023 R1)", detail: "Static Structural FEA (roll cage, suspension arms, wheel hubs, rotors, rack & pinion, spool drive) & Steady-State Thermal analysis on brake rotors." },
           { name: "Autodesk Fusion 360", detail: "3D CAD design, geometry preparation, packaging, and structural FEA checks on steering knuckles and drivetrain components." },
           { name: "IPG CarMaker", detail: "Vehicle-level dynamics modelling and braking performance evaluation supporting subsystem targets." },
-          { name: "Meshing & Post-Processing", detail: "3D tetrahedral meshing (5 mm global sizing; 2,137,643 elements / 472,559 nodes on roll cage), Von Mises stress, deformation & per-body FoS evaluation." }
+          { name: "Meshing & Post-Processing", detail: "3D tetrahedral meshing, load/support setup, and review of Von Mises stress, total deformation, Factor of Safety, and thermal contours." }
         ],
-        methodology: "Derived equivalent static impact loads from vehicle mass (250 kg), top speed (15.8 m/s), impact duration, and rollover drop height (4 m) before running linear-elastic structural FEA across six chassis load cases. Extended validation across braking (static + steady-state thermal), suspension, steering, and worst-case stuck-wheel CVT torque drivetrain conditions.",
-        rollCageTable: [
-          { loadCase: "Front Impact", load: "9,912.5 N (4.04 G)", stress: "195.0 MPa", deform: "4.22 mm", fos: "2.35" },
-          { loadCase: "Rear Impact", load: "6,608.3 N (2.69 G)", stress: "201.0 MPa", deform: "1.837 mm", fos: "2.26" },
-          { loadCase: "Side Impact", load: "6,583.3 N (2.68 G)", stress: "162.7 MPa", deform: "1.348 mm", fos: "2.82" },
-          { loadCase: "Rollover Impact", load: "2,770.6 N (1.12 G)", stress: "175.2 MPa", deform: "1.019 mm", fos: "2.62" },
-          { loadCase: "Bump Test", load: "2,460.6 N (1.00 G)", stress: "245.19 MPa", deform: "3.453 mm", fos: "1.87" },
-          { loadCase: "Torsional Analysis", load: "1,471.5 N (0.60 G)", stress: "286.12 MPa", deform: "4.537 mm", fos: "1.61" }
-        ],
-        subsystemTable: [
-          { part: "A-Arm (Suspension)", mat: "AISI 4130", stress: "158.6 MPa", deform: "0.199 mm", fos: "2.90" },
-          { part: "H-Arm (Suspension)", mat: "AISI 4130", stress: "180.11 MPa", deform: "0.439 mm", fos: "2.50" },
-          { part: "Front Steering Knuckle", mat: "AISI 1018 (1.11 kg)", stress: "122.0 MPa", deform: "0.119 mm", fos: "3.03" },
-          { part: "Rear Steering Knuckle", mat: "Aluminium (400 g)", stress: "93.65 MPa", deform: "0.023 mm", fos: "2.54" },
-          { part: "Front / Rear Wheel Hub", mat: "Aluminium (426 / 267 g)", stress: "68.94 / 67.25 MPa", deform: "0.148 / 0.022 mm", fos: "2.32 / 2.37" },
-          { part: "Front Brake Rotor", mat: "AISI 1018 (400 g)", stress: "195.0 MPa · 113.2 °C", deform: "0.0046 mm", fos: "1.89" },
-          { part: "Rear Brake Rotor", mat: "AISI 1018 (650 g)", stress: "155.64 MPa · 105.9 °C", deform: "0.0364 mm", fos: "2.38" },
-          { part: "Rack & Pinion", mat: "Steel", stress: "238.87 MPa", deform: "0.0256 mm", fos: "1.70" },
-          { part: "Helical Spool Drive", mat: "Steel", stress: "150.87 MPa", deform: "0.78 mm", fos: "1.67" }
-        ],
-        observations: "Every evaluated roll-cage load case remained well below AISI 4130 yield strength (460 MPa), achieving Factor of Safety values between 1.61 (torsional worst case) and 2.82 (side impact), with peak deformation limited to 4.54 mm. All steering, suspension, hub, brake-rotor, and drivetrain components cleared yield with FoS ≥ 1.67. Contributed to AIR #6 at Mega ATV Champions (2024) and AIR #26 at SAEINDIA BAJA (2025).",
-        limitations: "Values above are taken directly from Inferno Racing Team-IRC’s BAJA SAEINDIA 2025 CAE Evaluation Report (equivalent static linear-elastic analyses and steady-state thermal brake studies). Dynamic crash pulse nonlinearity, weld-HAZ knockdowns, and physical strain-gauge correlation are outside the static report scope.",
-        artifactNote: "FoS 1.61–2.82 · 2.14M Elements"
+        methodology: "Evaluated equivalent static loading across six roll-cage scenarios (front, rear, side, rollover, bump, and torsional) using linear-elastic structural FEA. Extended assessment across braking (structural and steady-state thermal), suspension arms (A-Arm & H-Arm), front and rear steering knuckles, wheel hubs, rack and pinion, and helical spool drive assemblies.",
+        observations: "Simulation contours guided roll-cage bracing and subsystem design decisions prior to fabrication, reviewing high-stress junctions, deformation paths, thermal distribution across brake rotors, and overall structural safety across the chassis. Contributed to AIR #6 at Mega ATV Champions (2024) and AIR #26 at SAEINDIA BAJA (2025).",
+        limitations: "Contour plots are shared from Inferno Racing Team-IRC’s BAJA SAEINDIA 2025 CAE Evaluation Report as visual evidence of workflow and structural/thermal review. Detailed numerical stress, deformation, and Factor of Safety tables are intentionally omitted from this public portfolio.",
+        artifactNote: "6 Load Cases · Actual FEA Plots"
       },
       {
         id: "piezo-bump", code: "RES—02", category: "research", categoryLabel: "Research & Energy",
