@@ -893,7 +893,7 @@ a { color: inherit; text-decoration: none; }
   display: flex; justify-content: flex-end;
 }
 .modal-drawer {
-  width: min(680px, 100vw); height: 100vh;
+  width: min(780px, 100vw); height: 100vh;
   background: var(--surface); color: var(--ink);
   border-left: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
@@ -913,6 +913,24 @@ a { color: inherit; text-decoration: none; }
 .drawer-body { padding: 0 0 36px; }
 .drawer-media { aspect-ratio: 16 / 9; background: #152229; overflow: hidden; }
 .drawer-media img { width: 100%; height: 100%; object-fit: cover; }
+.drawer-media.is-contain { aspect-ratio: auto; background: #152229; }
+.drawer-media.is-contain img { width: 100%; height: auto; object-fit: contain; display: block; }
+.drawer-gallery-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 10px 24px; background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.drawer-gallery-tab {
+  appearance: none; cursor: pointer;
+  padding: 6px 10px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink-secondary);
+  font: 500 11px/1.1 var(--font-mono); border-radius: var(--radius);
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.drawer-gallery-tab:hover { border-color: var(--accent); color: var(--accent); }
+.drawer-gallery-tab.is-active {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
 .drawer-caption {
   padding: 8px 24px; background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
@@ -924,20 +942,83 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.03em;
 }
 .drawer-role { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--accent); }
+.drawer-spec-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface-subtle); margin: 4px 0 18px;
+}
+.drawer-spec-grid div {
+  padding: 11px 12px; border-right: 1px solid var(--border);
+}
+.drawer-spec-grid div:last-child { border-right: 0; }
+.drawer-spec-grid small {
+  display: block; font: 500 9.5px/1.2 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.drawer-spec-grid strong {
+  display: block; margin-top: 4px; font: 600 13px/1.25 var(--font-display); color: var(--ink);
+}
 .drawer-section {
   padding: 16px 0; border-top: 1px solid var(--border);
 }
 .drawer-section h4 {
-  margin: 0 0 6px; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.09em;
+  margin: 0 0 8px; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.09em;
   text-transform: uppercase; color: var(--accent);
 }
 .drawer-section p {
   margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--ink-secondary);
 }
+.drawer-section p + p { margin-top: 10px; }
 .drawer-section.is-limit h4 { color: var(--signal); }
+.drawer-tools-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px;
+}
+.drawer-tool-card {
+  padding: 12px 14px; border: 1px solid var(--border);
+  background: var(--surface-subtle); border-radius: var(--radius);
+}
+.drawer-tool-card strong {
+  display: block; font: 600 13.5px/1.25 var(--font-display); color: var(--ink);
+}
+.drawer-tool-card small {
+  display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink-secondary);
+}
+.drawer-table-wrap {
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 10px;
+}
+.drawer-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px;
+}
+.drawer-table th {
+  text-align: left; padding: 9px 11px;
+  background: var(--surface-subtle); border-bottom: 1px solid var(--border);
+  font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.drawer-table th.num, .drawer-table td.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.drawer-table td {
+  padding: 9px 11px; border-bottom: 1px solid var(--border); color: var(--ink-secondary);
+}
+.drawer-table tbody tr:last-child td { border-bottom: 0; }
+.drawer-table td strong { color: var(--ink); font-weight: 600; }
+.fos-val {
+  display: inline-block; padding: 2px 6px; border-radius: var(--radius);
+  background: var(--accent-soft); color: var(--accent); font: 600 11.5px/1.2 var(--font-mono);
+}
+.drawer-subhead {
+  margin: 14px 0 4px; font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
 .drawer-actions {
   display: flex; flex-wrap: wrap; gap: 10px;
   padding-top: 20px; border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .drawer-spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drawer-spec-grid div:nth-child(2) { border-right: 0; }
+  .drawer-spec-grid div:nth-child(1), .drawer-spec-grid div:nth-child(2) { border-bottom: 1px solid var(--border); }
+  .drawer-tools-grid { grid-template-columns: 1fr; }
+  .drawer-gallery-tabs, .drawer-caption, .drawer-content, .drawer-header { padding-inline: 16px; }
 }
 
 /* ── Toast Notification ────────────────────────────────────────────────────── */
@@ -1349,7 +1430,7 @@ a { color: inherit; text-decoration: none; }
               <li class="is-core"><span>SpaceClaim</span><span class="skill-level lvl-core">Production</span></li>
               <li><span>Siemens NX</span><span class="skill-level">Familiar</span></li>
               <li><span>SolidWorks</span><span class="skill-level">Familiar</span></li>
-              <li><span>Fusion 360</span><span class="skill-level">Familiar</span></li>
+              <li><span>Fusion 360</span><span class="skill-level lvl-project">Project</span></li>
               <li><span>AutoCAD</span><span class="skill-level">Familiar</span></li>
             </ul>
           </article>
@@ -1529,19 +1610,57 @@ a { color: inherit; text-decoration: none; }
     const STUDIES = [
       {
         id: "baja-atv", code: "STR—01", category: "structural", categoryLabel: "Structural & Automotive",
-        contextLabel: "SAEINDIA BAJA · Team Project", title: "All-Terrain Vehicle & Roll-Cage FEA",
-        role: "Team Manager & Brake System Lead", image: "images/baja-rollcage-fea.jpg",
-        imageAlt: "Illustrative isometric visualization of an off-road BAJA ATV tubular spaceframe roll-cage finite element mesh.",
-        caption: "Illustrative visual · original team CAD and solver files kept offline",
-        summary: "Led overall team execution and the brake-system subsystem for a competitive off-road ATV, combining IPG CarMaker vehicle modelling with finite element structural evaluation of the tubular roll cage.",
-        tags: ["Roll-Cage FEA", "IPG CarMaker", "Brake System", "Team Leadership"],
-        objective: "Design, fabricate, and validate an off-road all-terrain vehicle for national endurance competitions (SAEINDIA BAJA AIR #26 and Mega ATV AIR #6), while evaluating roll-cage structural response under specified loading conditions.",
-        ownership: "Served as Team Manager and Brake System Lead. Coordinated subsystem integration, led the brake-system team, built vehicle-level models in IPG CarMaker, and developed the finite element model of the roll cage.",
-        methodology: "Combined vehicle dynamics modelling in IPG CarMaker with finite element modelling of the tubular roll-cage structure to inspect load transfer, stiffness, and structural response under defined impact/loading scenarios.",
-        observations: "The FEA structural-response evaluation directly informed design optimization iterations on the roll cage before fabrication. Contributed to AIR #6 at Mega ATV Champions (2024) and AIR #26 at SAEINDIA BAJA (2025).",
-        limitations: "Specific tube grades, load-case magnitudes, mesh densities, and numerical stress/FoS outputs from the competition report are not published here, and no values are estimated retrospectively.",
-        nextStep: "Publish a sanitized open-geometry tubular frame benchmark study with documented mesh-convergence curve and analytical beam-theory check.",
-        artifactNote: "Competition CAD · Offline Archive"
+        contextLabel: "BAJA SAEINDIA 2025 · Team ID 251007", title: "All-Terrain Vehicle & Roll-Cage FEA",
+        role: "Team Manager & Brake System Lead · Inferno Racing Team-IRC", image: "images/baja-rollcage-actual.jpg",
+        imageAlt: "Actual ANSYS Mechanical FEA contour plots of the Inferno Racing Team BAJA SAEINDIA 2025 AISI 4130 tubular roll cage across front impact, torsional, and rollover load cases.",
+        caption: "Actual ANSYS Mechanical FEA plots · Inferno Racing Team-IRC (BAJA SAEINDIA 2025)",
+        summary: "Led team execution and the brake subsystem for KCG College of Technology’s BAJA SAEINDIA 2025 ATV (AIR #26; Mega ATV AIR #6). Validated the AISI 4130 roll cage across 6 structural load cases (2.14M tetra elements, FoS 1.61–2.82) plus suspension, steering, hub, brake-rotor thermal, and drivetrain subsystems.",
+        tags: ["ANSYS Mechanical", "Fusion 360", "IPG CarMaker", "AISI 4130 · 6 Load Cases"],
+        gallery: [
+          { label: "Front Impact", src: "images/baja-gallery-front.jpg", caption: "Front Impact (9,912.5 N · 4.04 G) — Total Deformation 4.22 mm | Von Mises Stress 195 MPa | FoS 2.35" },
+          { label: "Torsional", src: "images/baja-gallery-torsion.jpg", caption: "Torsional Analysis (1,471.5 N · 0.60 G) — Total Deformation 4.537 mm | Von Mises Stress 286.12 MPa | FoS 1.61" },
+          { label: "Rollover", src: "images/baja-gallery-rollover.jpg", caption: "Rollover Impact (2,770.6 N · 1.12 G) — Total Deformation 1.019 mm | Von Mises Stress 175.2 MPa | FoS 2.62" },
+          { label: "Boundary Cond.", src: "images/baja-gallery-bc.jpg", caption: "ANSYS Mechanical load & support setup — Front Impact (9,912.5 N) and Rear Impact (6,608.3 N) boundary conditions" },
+          { label: "A-Arm FEA", src: "images/baja-gallery-aarm.jpg", caption: "Suspension A-Arm (AISI 4130) — 3D tetra mesh (25,450 elements) and Von Mises stress 158.6 MPa | FoS 2.90" },
+          { label: "Rotors Thermal", src: "images/baja-gallery-rotor.jpg", caption: "Brake Rotor Steady-State Thermal (AISI 1018) — Front Rotor 113.19 °C max | Rear Rotor 105.89 °C max" }
+        ],
+        specs: [
+          { label: "Chassis Material", value: "AISI 4130 Steel" },
+          { label: "Tube Section", value: "Ø29.2 × 1.65 mm" },
+          { label: "Roll-Cage Mesh", value: "2.14M Tetra (5 mm)" },
+          { label: "Yield / UTS", value: "460 / 560 MPa" }
+        ],
+        objective: "Design, simulate, fabricate, and validate a competitive off-road ATV (250 kg total mass with driver, 15.8 m/s max velocity) for BAJA SAEINDIA 2025. Structural validation covered front, rear, side, rollover, bump, and torsional roll-cage load cases alongside key suspension, steering, hub, brake, and drivetrain assemblies.",
+        ownership: "Served as Team Manager and Brake System Lead for Inferno Racing Team-IRC (Team ID: 251007, KCG College of Technology). Directed subsystem integration, led the brake-system team, performed vehicle modelling in IPG CarMaker, and supported finite element evaluation of the roll cage and critical assemblies prior to fabrication.",
+        toolsList: [
+          { name: "ANSYS Mechanical (2023 R1)", detail: "Static Structural FEA (roll cage, wheel hubs, rotors, rack & pinion, spool drive) & Steady-State Thermal analysis on brake rotors." },
+          { name: "Autodesk Fusion 360", detail: "3D CAD design, geometry preparation, packaging, and structural FEA checks on steering knuckles and drivetrain components." },
+          { name: "IPG CarMaker", detail: "Vehicle-level dynamics modelling and braking performance evaluation supporting subsystem targets." },
+          { name: "Meshing & Post-Processing", detail: "3D tetrahedral meshing (5 mm global sizing; 2,137,643 elements / 472,559 nodes on roll cage), Von Mises stress, deformation & per-body FoS evaluation." }
+        ],
+        methodology: "Derived equivalent static impact loads from vehicle mass (250 kg), top speed (15.8 m/s), impact duration, and rollover drop height (4 m) before running linear-elastic structural FEA across six chassis load cases. Extended validation across braking (static + steady-state thermal), suspension, steering, and worst-case stuck-wheel CVT torque drivetrain conditions.",
+        rollCageTable: [
+          { loadCase: "Front Impact", load: "9,912.5 N (4.04 G)", stress: "195.0 MPa", deform: "4.22 mm", fos: "2.35" },
+          { loadCase: "Rear Impact", load: "6,608.3 N (2.69 G)", stress: "201.0 MPa", deform: "1.837 mm", fos: "2.26" },
+          { loadCase: "Side Impact", load: "6,583.3 N (2.68 G)", stress: "162.7 MPa", deform: "1.348 mm", fos: "2.82" },
+          { loadCase: "Rollover Impact", load: "2,770.6 N (1.12 G)", stress: "175.2 MPa", deform: "1.019 mm", fos: "2.62" },
+          { loadCase: "Bump Test", load: "2,460.6 N (1.00 G)", stress: "245.19 MPa", deform: "3.453 mm", fos: "1.87" },
+          { loadCase: "Torsional Analysis", load: "1,471.5 N (0.60 G)", stress: "286.12 MPa", deform: "4.537 mm", fos: "1.61" }
+        ],
+        subsystemTable: [
+          { part: "A-Arm (Suspension)", mat: "AISI 4130", stress: "158.6 MPa", deform: "0.199 mm", fos: "2.90" },
+          { part: "H-Arm (Suspension)", mat: "AISI 4130", stress: "180.11 MPa", deform: "0.439 mm", fos: "2.50" },
+          { part: "Front Steering Knuckle", mat: "AISI 1018 (1.11 kg)", stress: "122.0 MPa", deform: "0.119 mm", fos: "3.03" },
+          { part: "Rear Steering Knuckle", mat: "Aluminium (400 g)", stress: "93.65 MPa", deform: "0.023 mm", fos: "2.54" },
+          { part: "Front / Rear Wheel Hub", mat: "Aluminium (426 / 267 g)", stress: "68.94 / 67.25 MPa", deform: "0.148 / 0.022 mm", fos: "2.32 / 2.37" },
+          { part: "Front Brake Rotor", mat: "AISI 1018 (400 g)", stress: "195.0 MPa · 113.2 °C", deform: "0.0046 mm", fos: "1.89" },
+          { part: "Rear Brake Rotor", mat: "AISI 1018 (650 g)", stress: "155.64 MPa · 105.9 °C", deform: "0.0364 mm", fos: "2.38" },
+          { part: "Rack & Pinion", mat: "Steel", stress: "238.87 MPa", deform: "0.0256 mm", fos: "1.70" },
+          { part: "Helical Spool Drive", mat: "Steel", stress: "150.87 MPa", deform: "0.78 mm", fos: "1.67" }
+        ],
+        observations: "Every evaluated roll-cage load case remained well below AISI 4130 yield strength (460 MPa), achieving Factor of Safety values between 1.61 (torsional worst case) and 2.82 (side impact), with peak deformation limited to 4.54 mm. All steering, suspension, hub, brake-rotor, and drivetrain components cleared yield with FoS ≥ 1.67. Contributed to AIR #6 at Mega ATV Champions (2024) and AIR #26 at SAEINDIA BAJA (2025).",
+        limitations: "Values above are taken directly from Inferno Racing Team-IRC’s BAJA SAEINDIA 2025 CAE Evaluation Report (equivalent static linear-elastic analyses and steady-state thermal brake studies). Dynamic crash pulse nonlinearity, weld-HAZ knockdowns, and physical strain-gauge correlation are outside the static report scope.",
+        artifactNote: "FoS 1.61–2.82 · 2.14M Elements"
       },
       {
         id: "piezo-bump", code: "RES—02", category: "research", categoryLabel: "Research & Energy",
@@ -1556,7 +1675,6 @@ a { color: inherit; text-decoration: none; }
         methodology: "Integrated piezoelectric sensor elements into a speed-bump concept designed to transmit compressive vehicle load into electrical output for sustainable harvesting.",
         observations: "Peer-reviewed and published in AIP Conference Proceedings 3445(1), 030015 (10 June 2026) under DOI 10.1063/5.0340894.",
         limitations: "Measured electrical output, conditioning-circuit schematics, and cyclic durability test metrics are maintained in the published article rather than duplicated here without full test conditions.",
-        nextStep: "Pair the fabricated load-transfer concept with a transient structural & fatigue FEA study on the elastomer cap and return-spring assembly.",
         externalHref: "https://doi.org/10.1063/5.0340894", externalLabel: "View AIP Publication (DOI)", artifactNote: "DOI 10.1063/5.0340894"
       },
       {
@@ -1572,7 +1690,6 @@ a { color: inherit; text-decoration: none; }
         methodology: "Set up an internal-flow Computational Fluid Dynamics study in ANSYS CFX and post-processed cross-sectional velocity contours (m/s) along the duct path.",
         observations: "Contour review highlighted velocity gradients across geometric transitions, pinpointing regions susceptible to flow separation and uneven distribution.",
         limitations: "Original solver setup files, turbulence-model selection, mesh y+ metrics, and quantitative pressure-drop numbers are omitted from this web summary.",
-        nextStep: "Document a complete reproducible benchmark with inlet/outlet BCs, grid-independence check, and pressure-drop comparison before/after guide vanes.",
         artifactNote: "Independent Study · ANSYS CFX"
       },
       {
@@ -1588,7 +1705,6 @@ a { color: inherit; text-decoration: none; }
         methodology: "Ran an external airflow simulation in ANSYS CFX and inspected velocity-colored streamlines over four key zones: front fascia, roof curve, underbody clearance, and rear hatch.",
         observations: "Qualitative streamline visualization clarified where incoming air accelerates over the roof profile and detaches downstream to form the trailing wake region.",
         limitations: "Drag/lift coefficients (Cd/Cl), wind-tunnel validation data, domain blockage ratios, and mesh refinement figures are not published for this conceptual study.",
-        nextStep: "Re-run on an open automotive benchmark body (e.g., Ahmed or DrivAer geometry) to validate Cd against published experimental data.",
         artifactNote: "Independent Study · ANSYS CFX"
       }
     ];
@@ -1777,24 +1893,81 @@ a { color: inherit; text-decoration: none; }
       if (!s) return;
       trackEvent("project-brief-" + s.id, "Brief: " + s.title);
       drawerCode.textContent = s.code + " · Technical Project Brief";
+
+      const hasGallery = Array.isArray(s.gallery) && s.gallery.length > 0;
+      const mediaSrc = hasGallery ? s.gallery[0].src : s.image;
+      const mediaCap = hasGallery ? s.gallery[0].caption : s.caption;
+
+      const galleryTabsHtml = hasGallery
+        ? `<div class="drawer-gallery-tabs" role="tablist" aria-label="Simulation plot gallery">
+            ${s.gallery.map((g, i) => `<button type="button" role="tab" aria-selected="${i === 0}" class="drawer-gallery-tab${i === 0 ? " is-active" : ""}" data-gidx="${i}">${g.label}</button>`).join("")}
+          </div>`
+        : "";
+
+      const specsHtml = Array.isArray(s.specs)
+        ? `<div class="drawer-spec-grid">${s.specs.map(sp => `<div><small>${sp.label}</small><strong>${sp.value}</strong></div>`).join("")}</div>`
+        : "";
+
+      const toolsHtml = Array.isArray(s.toolsList)
+        ? `<div class="drawer-tools-grid">${s.toolsList.map(t => `<div class="drawer-tool-card"><strong>${t.name}</strong><small>${t.detail}</small></div>`).join("")}</div>`
+        : "";
+
+      const rollCageHtml = Array.isArray(s.rollCageTable)
+        ? `<p class="drawer-subhead">Roll-Cage Static Analysis · AISI 4130 (Yield 460 MPa)</p>
+           <div class="drawer-table-wrap"><table class="drawer-table">
+             <thead><tr><th>Load Case</th><th class="num">Load</th><th class="num">Von Mises</th><th class="num">Deform.</th><th class="num">FoS</th></tr></thead>
+             <tbody>${s.rollCageTable.map(r => `<tr><td><strong>${r.loadCase}</strong></td><td class="num">${r.load}</td><td class="num">${r.stress}</td><td class="num">${r.deform}</td><td class="num"><span class="fos-val">${r.fos}</span></td></tr>`).join("")}</tbody>
+           </table></div>`
+        : "";
+
+      const subsystemHtml = Array.isArray(s.subsystemTable)
+        ? `<p class="drawer-subhead">Vehicle Subsystem FEA Summary</p>
+           <div class="drawer-table-wrap"><table class="drawer-table">
+             <thead><tr><th>Component</th><th>Material</th><th class="num">Peak Stress / Temp</th><th class="num">Deform.</th><th class="num">FoS</th></tr></thead>
+             <tbody>${s.subsystemTable.map(r => `<tr><td><strong>${r.part}</strong></td><td>${r.mat}</td><td class="num">${r.stress}</td><td class="num">${r.deform}</td><td class="num"><span class="fos-val">${r.fos}</span></td></tr>`).join("")}</tbody>
+           </table></div>`
+        : "";
+
+      const resultsHeading = (rollCageHtml || subsystemHtml)
+        ? "04 · Key Results &amp; Outcomes"
+        : "04 · Key Observations &amp; Outcomes";
+
       drawerBody.innerHTML = `
-        <div class="drawer-media"><img src="${s.image}" alt="${s.imageAlt}" /></div>
-        <div class="drawer-caption">${s.caption}</div>
+        <div class="drawer-media${hasGallery ? " is-contain" : ""}"><img id="drawerMainImg" src="${mediaSrc}" alt="${s.imageAlt}" /></div>
+        ${galleryTabsHtml}
+        <div class="drawer-caption" id="drawerMainCap">${mediaCap}</div>
         <div class="drawer-content">
           <span class="mono-label">${s.contextLabel}</span>
           <h2 id="drawerTitle">${s.title}</h2>
           <p class="drawer-role">${s.role}</p>
+          ${specsHtml}
           <div class="drawer-section"><h4>01 · Objective &amp; Scope</h4><p>${s.objective}</p></div>
           <div class="drawer-section"><h4>02 · Role &amp; Ownership</h4><p>${s.ownership}</p></div>
-          <div class="drawer-section"><h4>03 · Engineering Approach &amp; Tools</h4><p>${s.methodology}</p></div>
-          <div class="drawer-section"><h4>04 · Key Observations &amp; Outcomes</h4><p>${s.observations}</p></div>
+          <div class="drawer-section"><h4>03 · Engineering Approach &amp; Tools</h4><p>${s.methodology}</p>${toolsHtml}</div>
+          <div class="drawer-section"><h4>${resultsHeading}</h4><p>${s.observations}</p>${rollCageHtml}${subsystemHtml}</div>
           <div class="drawer-section is-limit"><h4>05 · Assumptions &amp; Limitations</h4><p>${s.limitations}</p></div>
-          <div class="drawer-section"><h4>06 · Next Validation Step</h4><p>${s.nextStep}</p></div>
           <div class="drawer-actions">
             ${s.externalHref ? `<a class="btn btn-primary btn-sm" href="${s.externalHref}" target="_blank" rel="noreferrer noopener">${s.externalLabel} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>` : ""}
             <button class="btn btn-secondary btn-sm" type="button" id="innerCloseBtn">Close Brief</button>
           </div>
         </div>`;
+
+      if (hasGallery) {
+        const gBtns = drawerBody.querySelectorAll(".drawer-gallery-tab");
+        const gImg = document.getElementById("drawerMainImg");
+        const gCap = document.getElementById("drawerMainCap");
+        gBtns.forEach(btn => btn.addEventListener("click", () => {
+          const item = s.gallery[Number(btn.dataset.gidx)];
+          gImg.src = item.src;
+          gCap.textContent = item.caption;
+          gBtns.forEach(b => {
+            const act = b === btn;
+            b.classList.toggle("is-active", act);
+            b.setAttribute("aria-selected", String(act));
+          });
+        }));
+      }
+
       backdrop.hidden = false;
       document.body.style.overflow = "hidden";
       document.getElementById("innerCloseBtn").addEventListener("click", closeDrawer);
