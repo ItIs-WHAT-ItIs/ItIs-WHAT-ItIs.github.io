@@ -1646,17 +1646,36 @@ a { color: inherit; text-decoration: none; }
       {
         id: "piezo-bump", code: "RES—02", category: "research", categoryLabel: "Research & Energy",
         contextLabel: "AIP Conf. Proc. · Peer-Reviewed", title: "Piezo Bump: Energy-Harvesting Speed Bump",
-        role: "Researcher & Fabricator · Co-Author", image: "images/piezo-speedbump.jpg",
-        imageAlt: "Illustrative 3D cutaway visualization of a piezoelectric energy-harvesting speed bump prototype.",
-        caption: "Illustrative cutaway concept · full publication available via DOI",
-        summary: "Developed and fabricated a sustainable urban speed-bump prototype that converts mechanical wheel loading into electricity using piezoelectric sensors. Published in AIP Conference Proceedings (2026).",
-        tags: ["Piezoelectric Sensors", "Energy Harvesting", "Fabrication", "AIP Published"],
-        objective: "Design and fabricate a sustainable speed-bump mechanism capable of harvesting electrical energy from repetitive vehicular mechanical loading for urban infrastructure applications.",
-        ownership: "Co-authored the research paper (listed as A. Prakadeeshwaran) and contributed hands-on as researcher and fabricator on the prototype assembly.",
-        methodology: "Integrated piezoelectric sensor elements into a speed-bump concept designed to transmit compressive vehicle load into electrical output for sustainable harvesting.",
-        observations: "Peer-reviewed and published in AIP Conference Proceedings 3445(1), 030015 (10 June 2026) under DOI 10.1063/5.0340894.",
-        limitations: "Measured electrical output, conditioning-circuit schematics, and cyclic durability test metrics are maintained in the published article rather than duplicated here without full test conditions.",
-        externalHref: "https://doi.org/10.1063/5.0340894", externalLabel: "View AIP Publication (DOI)", artifactNote: "DOI 10.1063/5.0340894"
+        role: "Researcher & Fabricator · Co-Author (Watt Wave)", image: "images/piezo-bump-actual.jpg",
+        imageAlt: "Actual prototype wheel-load test, Autodesk Fusion 360 CAD model, piezoelectric plate FEA deformation contour, and hand-drawn concept sketch for Piezo Bump (Watt Wave).",
+        caption: "Actual prototype, CAD & FEA visuals · Watt Wave / AIP Conf. Proc. (2026)",
+        summary: "Co-developed and fabricated a sustainable urban speed-bump harvester (“Watt Wave”) that converts vehicular mechanical loading into electricity via series-wired piezoelectric discs, AC-to-DC conditioning, and storage. Published in AIP Conference Proceedings (2026).",
+        tags: ["Piezoelectric Harvesting", "Fusion 360", "Prototype & Testing", "AIP Published"],
+        gallery: [
+          { label: "Wheel Test", src: "images/piezo-gallery-wheel.jpg", caption: "Physical sheet-metal Piezo Bump prototype under two-wheeler wheel-load testing with onboard readout" },
+          { label: "Concept Sketch", src: "images/piezo-gallery-sketch.jpg", caption: "Original hand-drawn Watt Wave concept sketch showing housing cutaway, return-spring travel & disc layout" },
+          { label: "Fusion 360 CAD", src: "images/piezo-gallery-cad.jpg", caption: "Autodesk Fusion 360 orthographic and isometric CAD views of the speed-bump housing and internal mechanism" },
+          { label: "Plate FEA", src: "images/piezo-gallery-fea.jpg", caption: "Finite element deformation distribution contour of a piezoelectric plate under compressive loading" },
+          { label: "3D Assembly", src: "images/piezo-gallery-assembly.jpg", caption: "3D cutaway concept of the speed-bump body alongside the slotted piezoelectric disc holder" }
+        ],
+        specs: [
+          { label: "Project Name", value: "Watt Wave" },
+          { label: "Publication", value: "ICRMSME · AIP Conf." },
+          { label: "Transducer Setup", value: "Series Piezo Array" },
+          { label: "Storage & Readout", value: "Supercap · Arduino LCD" }
+        ],
+        objective: "Develop a low-cost, sustainable urban speed-bump system that captures wasted mechanical loading from passing vehicles and converts it into usable electrical energy for streetlights, traffic signals, and public infrastructure.",
+        ownership: "Research & Development contributor and co-author (listed as A. Prakadeeshwaran; mentored by Dr. Mothilal at KCG College of Technology, Chennai). Contributed across concept ideation, prototype fabrication, testing, and publication documentation.",
+        toolsList: [
+          { name: "Concept & Sketching", detail: "Hand-drawn Watt Wave mechanical cutaways, return-spring travel layout, and conceptual modelling refined in Sketchbook software." },
+          { name: "Autodesk Fusion 360", detail: "3D parametric modelling of the ribbed speed-bump shell, compression plate, and slotted piezoelectric disc holder assembly." },
+          { name: "Piezo Plate FEA", detail: "Finite element deformation and stress-distribution visualization on the circular piezoelectric disc under applied compressive load." },
+          { name: "Fabrication & Instrumentation", detail: "Sheet-metal speed-bump prototype with AC-to-DC rectification, supercapacitor/rechargeable storage, Arduino acquisition, and LCD readout." }
+        ],
+        methodology: "Paired multi-layer mechanical compression with series-wired piezoelectric discs to sum voltage response across passing tire loads. Mechanical energy is routed through rectification circuitry into supercapacitor/rechargeable battery storage for continuous off-peak urban lighting and signaling, with a monitoring setup tracking harvester response during bench and wheel-load testing.",
+        observations: "Finite element simulation and physical two-wheeler / hand-load testing both demonstrated higher electrical response under increased compressive load, validating the speed-bump load-transfer concept. Peer-reviewed and published in AIP Conference Proceedings 3445(1), 030015 (DOI: 10.1063/5.0340894).",
+        limitations: "Visual assets are shared from the Watt Wave deck, ICRMSME-110 manuscript, and physical prototype testing. Numerical power estimates, voltage readings, and test-curve charts are intentionally omitted from this public summary; full analytical and experimental figures appear in the published AIP article.",
+        externalHref: "https://doi.org/10.1063/5.0340894", externalLabel: "View AIP Publication (DOI)", artifactNote: "ICRMSME-110 · AIP Published"
       },
       {
         id: "cfd-duct", code: "CFD—01", category: "cfd", categoryLabel: "CFD Studies",
