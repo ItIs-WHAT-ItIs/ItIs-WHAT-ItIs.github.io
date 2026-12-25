@@ -1680,17 +1680,37 @@ a { color: inherit; text-decoration: none; }
       {
         id: "cfd-duct", code: "CFD—01", category: "cfd", categoryLabel: "CFD Studies",
         contextLabel: "Independent Study · ANSYS CFX", title: "Internal Duct Airflow Study",
-        role: "Independent CFD Analyst", image: "images/cfd-duct-airflow.jpg",
-        imageAlt: "Illustrative CFD streamline visualization of airflow passing through a curved transition duct.",
-        caption: "Illustrative internal-flow visual · representative of ANSYS CFX velocity study",
-        summary: "Evaluated internal airflow distribution through a curved duct using ANSYS CFX, inspecting velocity contours to locate low-velocity pockets, flow non-uniformity, and bend-induced separation or recirculation.",
-        tags: ["ANSYS CFX", "Internal Flow", "Velocity Contours", "Recirculation"],
-        objective: "Examine internal airflow uniformity through a duct geometry and identify geometric features contributing to low-velocity dead zones, flow separation, or recirculation.",
-        ownership: "Performed independently end-to-end to broaden multiphysics intuition alongside core structural FEA work.",
-        methodology: "Set up an internal-flow Computational Fluid Dynamics study in ANSYS CFX and post-processed cross-sectional velocity contours (m/s) along the duct path.",
-        observations: "Contour review highlighted velocity gradients across geometric transitions, pinpointing regions susceptible to flow separation and uneven distribution.",
-        limitations: "Original solver setup files, turbulence-model selection, mesh y+ metrics, and quantitative pressure-drop numbers are omitted from this web summary.",
-        artifactNote: "Independent Study · ANSYS CFX"
+        role: "Independent CFD Analyst", image: "images/cfd-duct-actual.jpg",
+        imageAlt: "Actual ANSYS CFX 2021 R2 images of a shrouded converging-diverging air duct showing fluid domain CAD, 3D velocity streamlines, 2D recirculation vortices, and mid-plane velocity contour.",
+        caption: "Actual ANSYS CFX plots · shrouded converging–diverging duct",
+        summary: "Simulated internal and near-exit airflow through a shrouded converging–diverging air duct with a protective inlet grille in ANSYS CFX, reviewing 3D/2D streamlines, velocity contours, total pressure distribution, hub wake, and enclosure recirculation.",
+        tags: ["ANSYS CFX", "Streamlines & Contours", "Total Pressure", "Recirculation"],
+        gallery: [
+          { label: "Domain & CAD", src: "images/cfd-duct-gallery-cad.jpg", caption: "Enclosed rectangular fluid domain wrapping the shrouded converging–diverging duct and protective inlet grille" },
+          { label: "3D Streamlines", src: "images/cfd-duct-gallery-3d.jpg", caption: "3D velocity streamlines exiting the inlet grille and accelerating through the duct throat (ANSYS CFX)" },
+          { label: "Recirculation", src: "images/cfd-duct-gallery-recirc.jpg", caption: "2D planar velocity streamlines highlighting internal core uniformity and counter-rotating enclosure vortices" },
+          { label: "Velocity Contour", src: "images/cfd-duct-gallery-vel.jpg", caption: "Mid-plane velocity contour illustrating flow acceleration through the converging–diverging profile" },
+          { label: "Pressure Contour", src: "images/cfd-duct-gallery-press.jpg", caption: "Mid-plane total pressure distribution contour across the duct transition and downstream domain" },
+          { label: "Wake & Jet View", src: "images/cfd-duct-gallery-wake.jpg", caption: "Secondary velocity contour capturing central hub-wake low-velocity core and downstream jet expansion" }
+        ],
+        specs: [
+          { label: "CFD Solver", value: "ANSYS CFX (2021 R2)" },
+          { label: "Geometry", value: "Shrouded Fan-Duct" },
+          { label: "Domain Setup", value: "Inlet · Opening · Outlet" },
+          { label: "Post-Processing", value: "Velocity · Pressure · Wake" }
+        ],
+        objective: "Analyze internal and near-exit airflow distribution through a shrouded converging–diverging air duct with a protective inlet grille inside an enclosed fluid domain—evaluating flow uniformity, wall-shear gradients, total pressure distribution, and surrounding recirculation zones.",
+        ownership: "Executed independently end-to-end as an applied Computational Fluid Dynamics study to deepen multiphysics intuition alongside core structural FEA engineering work.",
+        toolsList: [
+          { name: "ANSYS CFX (2021 R2)", detail: "Steady-state CFD domain setup with inlet, opening, outlet, wall, and fluid–fluid interface boundaries across the enclosed air volume." },
+          { name: "Fluid-Domain Preparation", detail: "Enclosed rectangular fluid domain wrapping the shrouded converging–diverging duct geometry and protective front inlet grille." },
+          { name: "Contour & Pressure Review", detail: "CFX-Post mid-plane velocity and total-pressure contours evaluating throat acceleration, wall gradients, and central hub-wake behavior." },
+          { name: "Streamline Visualization", detail: "3D and 2D planar velocity streamlines mapping jet expansion, flow uniformity, and counter-rotating recirculation vortices." }
+        ],
+        methodology: "Built a single-enclosure fluid domain with fluid–fluid interface coupling across the duct inlet grille and shroud profile. Post-processed velocity contours, total-pressure planes, 3D streamlines, and 2D planar streamlines in CFX-Post to inspect flow behavior inside the throat and downstream wake region.",
+        observations: "3D streamlines and velocity contours showed smooth acceleration through the converging–diverging throat with uniform core distribution inside the duct. Planar streamlines captured counter-rotating recirculation pockets along the outer enclosure walls, while secondary velocity and total-pressure contours highlighted hub-wake deceleration and pressure recovery downstream.",
+        limitations: "Actual ANSYS CFX (2021 R2) plots are shown qualitatively to demonstrate CFD setup and flow-interpretation workflow. Numeric velocity, pressure, scale-bar, and solver-probe values have been cropped and omitted from this public portfolio.",
+        artifactNote: "6 Views · Actual ANSYS CFX Plots"
       },
       {
         id: "cfd-suv", code: "CFD—02", category: "cfd", categoryLabel: "CFD Studies",
