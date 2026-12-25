@@ -1354,7 +1354,7 @@ a { color: inherit; text-decoration: none; }
             <button type="button" class="filter-tab" data-cat="cfd">CFD Studies (2)</button>
             <button type="button" class="filter-tab" data-cat="research">Research &amp; Energy (1)</button>
           </div>
-          <span class="mono-label">Visuals labeled for transparency</span>
+          <span class="mono-label">Actual project visuals · qualitative view</span>
         </div>
         <div class="project-grid" id="projectGrid"></div>
 
@@ -1715,17 +1715,37 @@ a { color: inherit; text-decoration: none; }
       {
         id: "cfd-suv", code: "CFD—02", category: "cfd", categoryLabel: "CFD Studies",
         contextLabel: "Independent Study · ANSYS CFX", title: "External Aerodynamics Study of an SUV",
-        role: "Independent CFD Analyst", image: "images/cfd-suv-aero.jpg",
-        imageAlt: "Illustrative side-profile external aerodynamics CFD visualization of velocity streamlines over an SUV body.",
-        caption: "Illustrative wind-tunnel visual · SUV streamline study",
-        summary: "Conducted an external-flow CFD study on an SUV body in ANSYS CFX, analyzing velocity-colored streamlines across the front profile, roof, underbody, and rear wake to understand drag-relevant separation behavior.",
-        tags: ["ANSYS CFX", "External Aero", "Streamlines", "Wake Analysis"],
-        objective: "Investigate external airflow behavior around an SUV silhouette to understand flow acceleration zones, boundary-layer separation regions, and rear wake structure.",
-        ownership: "Executed independently as an automotive-aerodynamics study aligned with B.E. Automobile Engineering training.",
-        methodology: "Ran an external airflow simulation in ANSYS CFX and inspected velocity-colored streamlines over four key zones: front fascia, roof curve, underbody clearance, and rear hatch.",
-        observations: "Qualitative streamline visualization clarified where incoming air accelerates over the roof profile and detaches downstream to form the trailing wake region.",
-        limitations: "Drag/lift coefficients (Cd/Cl), wind-tunnel validation data, domain blockage ratios, and mesh refinement figures are not published for this conceptual study.",
-        artifactNote: "Independent Study · ANSYS CFX"
+        role: "Independent CFD Analyst", image: "images/cfd-suv-actual.jpg",
+        imageAlt: "Actual ANSYS CFX (2021 R2) plots showing SUV with spoiler CAD model, Ahmed body velocity streamlines and pressure contour, and baseline versus rear-spoiler SUV wake comparisons.",
+        caption: "Actual ANSYS CFX plots · SUV spoiler comparison & Ahmed body benchmark",
+        summary: "Evaluated external airflow, static pressure, and rear wake behavior on an SUV across baseline (without spoiler) and rear-spoiler configurations over multiple road-speed regimes in ANSYS CFX, grounded with an Ahmed body reference benchmark.",
+        tags: ["ANSYS CFX", "Spoiler vs. Baseline", "Ahmed Body", "Wake & Pressure"],
+        gallery: [
+          { label: "Spoiler Compare", src: "images/cfd-suv-gallery-compare.jpg", caption: "Side-by-side comparison — Baseline SUV (no spoiler) vs. Rear-Spoiler SUV velocity streamlines & pressure contours" },
+          { label: "Pressure Compare", src: "images/cfd-suv-gallery-pressure.jpg", caption: "Side-by-side comparison — Surface static pressure contours on Baseline vs. Rear-Spoiler SUV bodies" },
+          { label: "Ahmed Benchmark", src: "images/cfd-suv-gallery-ahmed.jpg", caption: "Reference Ahmed body validation study — Surface pressure contour alongside velocity streamlines & pressure field" },
+          { label: "CAD Views", src: "images/cfd-suv-gallery-cad.jpg", caption: "3D CAD geometry of the modified SUV featuring the angled rear roof spoiler (isometric & side profiles)" },
+          { label: "With Spoiler Flow", src: "images/cfd-suv-gallery-spoiler.jpg", caption: "Modified SUV with rear spoiler — Streamlines & pressure contour highlighting trailing wake structure" },
+          { label: "Baseline Flow", src: "images/cfd-suv-gallery-baseline.jpg", caption: "Baseline SUV without spoiler — Streamlines & pressure contour showing roof separation and rear wake" }
+        ],
+        specs: [
+          { label: "CFD Solver", value: "ANSYS CFX (2021 R2)" },
+          { label: "Configurations", value: "Base vs. Rear Spoiler" },
+          { label: "Benchmark Model", value: "Ahmed Body Reference" },
+          { label: "Evaluation", value: "Drag · Lift · Wake Flow" }
+        ],
+        objective: "Compare external aerodynamic flow behavior, surface pressure distribution, and trailing wake separation between a baseline SUV (without spoiler) and rear-spoiler configurations—including pitched spoiler angle variants—across multiple road-speed regimes, paired with a standard Ahmed body reference benchmark.",
+        ownership: "Executed independently end-to-end as an applied automotive-aerodynamics study aligned with B.E. Automobile Engineering training.",
+        toolsList: [
+          { name: "ANSYS CFX (2021 R2)", detail: "External wind-tunnel domain setup comparing baseline SUV, rear-spoiler variants, and the reference Ahmed body geometry." },
+          { name: "3D Vehicle CAD Modelling", detail: "Simplified SUV body geometry created in baseline and rear-spoiler configurations with isometric and side-profile packaging review." },
+          { name: "Streamline & Pressure Review", detail: "Combined velocity-streamline and static-pressure contour plots capturing nose stagnation, roof acceleration, and trailing wake detachment." },
+          { name: "Drag & Lift Formulation", detail: "Structured analytical worksheet linking simulated drag/lift forces, frontal area, air density, and velocity to dimensionless drag and lift coefficients across speed regimes." }
+        ],
+        methodology: "Established baseline external flow behavior using the standard Ahmed body reference model before evaluating the SUV geometry without a spoiler and with rear roof spoiler configurations (baseline and pitched angles) across low-, mid-, and highway-speed regimes. Combined streamline plots, surface static-pressure contours, and analytical drag/lift coefficient relations to assess spoiler impact on wake structure.",
+        observations: "The Ahmed body benchmark reproduced classic front-nose stagnation, roof acceleration, and slant-rear flow separation patterns. Comparing the baseline SUV against the spoiler-equipped configuration highlighted distinct pressure-recovery and trailing-wake behavior at the rear roof edge, demonstrating how spoiler geometry modifies separation downstream of the tailgate.",
+        limitations: "Actual ANSYS CFX (2021 R2) contour and streamline plots are presented qualitatively to protect calculation worksheets and keep the focus on engineering workflow. Numeric speed cases, spoiler angles, frontal area, legend scales, drag/lift forces, and coefficient values are intentionally cropped and omitted from this public portfolio.",
+        artifactNote: "6 Views · Actual ANSYS CFX Plots"
       }
     ];
 
